@@ -62,7 +62,7 @@ socials: {
   github: "https://github.com/boywithdragons/",
   linkedin: "https://www.linkedin.com/in/boywithdragons/",
 },
-whatsapp: "https://wa.me/917549237007",
+whatsapp: "https://wa.me/boywithdragons",
 ```
 
 `data/knowledge-base/projects.json` uses `https://github.com/boywithdragons/<project>` links for
