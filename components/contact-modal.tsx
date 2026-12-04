@@ -150,7 +150,7 @@ export function ContactModal({ open, onClose, onGoToContact }: ContactModalProps
                 </div>
 
                 <a
-                  href={`tel:${siteConfig.phoneHref}`}
+                  href={`mailto:${siteConfig.email}?subject=${encodeURIComponent(siteConfig.phoneRequestSubject)}`}
                   className="group flex items-center gap-3 rounded-2xl border border-line bg-surface px-3.5 py-3 transition-colors hover:border-accent/50 hover:bg-accent/5 powershell:rounded-[2px]"
                 >
                   <Phone className="h-4 w-4 shrink-0 text-accent" aria-hidden />
@@ -158,7 +158,7 @@ export function ContactModal({ open, onClose, onGoToContact }: ContactModalProps
                     <span className="block text-[10px] font-mono tracking-[0.14em] text-muted uppercase">
                       Phone
                     </span>
-                    <span className="block text-sm font-medium text-ink">{siteConfig.phone}</span>
+                    <span className="block text-sm font-medium text-ink">Request phone number</span>
                   </span>
                   <ArrowRight className="h-3.5 w-3.5 shrink-0 text-muted transition-transform group-hover:translate-x-0.5" />
                 </a>
@@ -174,7 +174,7 @@ export function ContactModal({ open, onClose, onGoToContact }: ContactModalProps
                     <span className="block text-[10px] font-mono tracking-[0.14em] text-muted uppercase">
                       WhatsApp
                     </span>
-                    <span className="block text-sm font-medium text-ink">{siteConfig.phone}</span>
+                    <span className="block text-sm font-medium text-ink">Chat on WhatsApp</span>
                   </span>
                   <ArrowRight className="h-3.5 w-3.5 shrink-0 text-muted transition-transform group-hover:translate-x-0.5" />
                 </a>

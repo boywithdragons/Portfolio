@@ -13,9 +13,10 @@ export const siteConfig = {
   location: "Hyderabad, Telangana, India",
   timezone: "IST · UTC+5:30",
   email: "adi.mech.32@gmail.com",
-  phone: "+91 75492 37007",
-  phoneHref: "+917549237007",
-  whatsapp: "https://wa.me/917549237007",
+  /** WhatsApp username link — no phone number is shipped in the client bundle. */
+  whatsapp: "https://wa.me/boywithdragons",
+  /** Subject used by the “Request phone number” action. */
+  phoneRequestSubject: "Phone number request",
   resumePath: "/resume.pdf",
   socials: {
     github: "https://github.com/boywithdragons/",

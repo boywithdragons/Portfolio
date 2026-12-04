@@ -44,7 +44,7 @@ const socials = [
   },
   {
     label: "WhatsApp",
-    handle: siteConfig.phone,
+    handle: "Chat on WhatsApp",
     href: siteConfig.whatsapp,
     icon: MessageCircle,
     color: "#25d366",
@@ -221,7 +221,7 @@ export function ContactSection() {
 
                 <div className="grid gap-2 sm:grid-cols-2">
                   <a
-                    href={`tel:${siteConfig.phoneHref}`}
+                    href={`mailto:${siteConfig.email}?subject=${encodeURIComponent(siteConfig.phoneRequestSubject)}`}
                     className="group flex items-center gap-2.5 rounded-2xl border border-line bg-surface px-3.5 py-3 transition-colors hover:border-accent/45 hover:bg-accent/[0.04] powershell:rounded-[2px]"
                   >
                     <Phone className="h-4 w-4 shrink-0 text-accent" aria-hidden />
@@ -230,7 +230,7 @@ export function ContactSection() {
                         Phone
                       </span>
                       <span className="block truncate text-[12px] font-semibold text-ink">
-                        {siteConfig.phone}
+                        Request phone number
                       </span>
                     </span>
                   </a>
