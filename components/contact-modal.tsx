@@ -16,6 +16,19 @@ interface ContactModalProps {
 export function ContactModal({ open, onClose, onGoToContact }: ContactModalProps) {
   const [mounted, setMounted] = useState(false);
   const [phoneModalOpen, setPhoneModalOpen] = useState(false);
+  const [phoneUnlocked, setPhoneUnlocked] = useState<string | null>(null);
+
+  const openPhoneRequest = () => {
+    try {
+      const alreadySubmitted = window.localStorage.getItem("phone_request_submitted") === "true";
+      const storedNumber = window.localStorage.getItem("phone_number_unlocked");
+      setPhoneUnlocked(alreadySubmitted ? (storedNumber || "+917549237007") : null);
+    } catch {
+      setPhoneUnlocked(null);
+    }
+    onClose();
+    window.setTimeout(() => setPhoneModalOpen(true), 180);
+  };
   const closeRef = useRef<HTMLButtonElement | null>(null);
   const previousFocus = useRef<HTMLElement | null>(null);
   const onCloseRef = useRef(onClose);
@@ -154,7 +167,7 @@ export function ContactModal({ open, onClose, onGoToContact }: ContactModalProps
 
                   <button
                     type="button"
-                    onClick={() => { onClose(); window.setTimeout(() => setPhoneModalOpen(true), 180); }}
+                    onClick={openPhoneRequest}
                     className="group flex items-center gap-3 rounded-2xl border border-line bg-surface px-3.5 py-3 text-left transition-colors hover:border-accent/50 hover:bg-accent/5 powershell:rounded-[2px]"
                   >
                     <Phone className="h-4 w-4 shrink-0 text-accent" aria-hidden />
@@ -200,7 +213,7 @@ export function ContactModal({ open, onClose, onGoToContact }: ContactModalProps
           </motion.div>
         ) : null}
       </AnimatePresence>
-      <PhoneRequestModal open={phoneModalOpen} onClose={() => setPhoneModalOpen(false)} />
+      <PhoneRequestModal open={phoneModalOpen} onClose={() => setPhoneModalOpen(false)} unlockedNumber={phoneUnlocked} />
     </>,
     document.body,
   );

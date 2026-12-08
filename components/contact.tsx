@@ -58,6 +58,18 @@ export function ContactSection() {
   const [status, setStatus] = useState<Status>("idle");
   const [feedback, setFeedback] = useState("");
   const [phoneModalOpen, setPhoneModalOpen] = useState(false);
+  const [phoneUnlocked, setPhoneUnlocked] = useState<string | null>(null);
+
+  const openPhoneRequest = () => {
+    try {
+      const alreadySubmitted = window.localStorage.getItem("phone_request_submitted") === "true";
+      const storedNumber = window.localStorage.getItem("phone_number_unlocked");
+      setPhoneUnlocked(alreadySubmitted ? (storedNumber || "+917549237007") : null);
+    } catch {
+      setPhoneUnlocked(null);
+    }
+    setPhoneModalOpen(true);
+  };
 
   const copyEmail = async () => {
     try {
@@ -224,7 +236,7 @@ export function ContactSection() {
                 <div className="grid gap-2 sm:grid-cols-2">
                   <button
                     type="button"
-                    onClick={() => setPhoneModalOpen(true)}
+                    onClick={openPhoneRequest}
                     className="group flex items-center gap-2.5 rounded-2xl border border-line bg-surface px-3.5 py-3 text-left transition-colors hover:border-accent/45 hover:bg-accent/[0.04] powershell:rounded-[2px]"
                   >
                     <Phone className="h-4 w-4 shrink-0 text-accent" aria-hidden />
@@ -431,7 +443,7 @@ export function ContactSection() {
           </motion.div>
         </div>
       </div>
-      <PhoneRequestModal open={phoneModalOpen} onClose={() => setPhoneModalOpen(false)} />
+      <PhoneRequestModal open={phoneModalOpen} onClose={() => setPhoneModalOpen(false)} unlockedNumber={phoneUnlocked} />
     </section>
   );
 }
