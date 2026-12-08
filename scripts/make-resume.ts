@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
+import { PDFArray, PDFDocument, PDFName, StandardFonts, rgb } from "pdf-lib";
 import type { PDFFont, PDFPage } from "pdf-lib";
 
 const root = process.cwd();
@@ -11,6 +11,7 @@ function readJson<T>(file: string): T {
 }
 
 interface ExperienceRole {
+  id: string;
   title: string;
   track: string;
   company: string;
@@ -19,13 +20,6 @@ interface ExperienceRole {
   summary: string;
   bullets: string[];
   tags: string[];
-}
-
-interface Project {
-  title: string;
-  tagline: string;
-  tech: string[];
-  year: string;
 }
 
 interface SkillCategory {
@@ -41,26 +35,130 @@ const profile = readJson<{
   };
   entries: { id: string; answer: string }[];
 }>("profile.json");
-const projects = readJson<{ projects: Project[] }>("projects.json");
-const skills = readJson<{ categories: SkillCategory[] }>("skills.json");
 
+// ---------------------------------------------------------------------- //
+// Tailored for: Associate Program Manager — Learner Success & Program      //
+// Operations. Content reframes real experience toward the JD; no roles or  //
+// metrics have been invented.                                              //
+// ---------------------------------------------------------------------- //
 const contact = {
   name: "Aditya Kumar",
-  role: "AI Engineer · Data & Operations",
+  role: "Associate Program Manager Candidate - Learner Success & Program Operations",
   email: "adi.mech.32@gmail.com",
   phone: "+91 75492 37007",
-  location: "Hyderabad, Telangana, India",
-  linkedin: "linkedin.com/in/boywithdragons",
-  github: "github.com/boywithdragons",
+  location: "Hyderabad, India - Open to Bengaluru (HSR Layout)",
+  linkedinLabel: "LinkedIn",
+  linkedinUrl: "https://www.linkedin.com/in/boywithdragons/",
+  githubLabel: "GitHub",
+  githubUrl: "https://github.com/boywithdragons/",
 };
 
 const summary =
-  profile.entries.find((entry) => entry.id === "profile-about")?.answer ??
-  "AI-focused data and operations engineer with 4+ years of experience in IT support, reporting, and data-driven process improvement.";
+  "Operations and support professional with 4+ years managing high-volume stakeholder interactions, escalations, and service delivery across global teams and time zones. " +
+  "Acted as a primary point of contact for 150–200+ issues monthly via tickets, email, and calls; tracked satisfaction and resolution metrics (NSAT, TAT, MTTR) and used SQL, Excel, Power BI dashboards, and generative-AI insights to spot trends, drive proactive interventions, and improve processes. " +
+  "BCA completed (2023-2026); quick to pick up LMS, Zoom, Salesforce, and Slack-style tools; open to Bengaluru WFO, rotational 5-day weeks, and US shift timings. Seeking an Associate Program Manager role in online / executive education.";
+
+const coreCompetencies =
+  "Learner Engagement & Experience · Program Delivery & Operations · Cohort Support · Induction & User Enablement · Escalation Management · " +
+  "Ticket Resolution TAT · Satisfaction Metrics (CSAT / NPS / NSAT) · Retention & Completion Reporting · Stakeholder, Faculty & Cross-functional Coordination · " +
+  "1:1 and Group Interactions · LMS & EdTech Tools (fast learner) · Process Improvement · AI-powered Insights · US / Global Time Zones";
+
+const roleById = (id: string) => experience.roles.find((role) => role.id === id)!;
+
+const tailoredRoles: ExperienceRole[] = [
+  {
+    ...roleById("wipro"),
+    track: "Program Operations · Stakeholder Support · AI Insights",
+    bullets: [
+      "Act as the primary point of contact for cross-functional teams, translating business questions and internal policies into clear, actionable guidance with generative AI and prompt engineering.",
+      "Track and report TAT, NSAT, and MTTR; studied resolution trends and root-cause patterns to bring average resolution time from 8 hours down to 6 hours.",
+      "Use SQL and Excel to analyze ticket trends and recurring issue patterns, enabling preventive interventions that cut repeat incidents by 40%.",
+      "Build stakeholder dashboards and recurring KPI reports that make service quality, satisfaction, and resolution performance visible to leadership.",
+      "Provide infrastructure support across IT operations, coordinating with teams to keep systems stable and users productive.",
+    ],
+    tags: ["Stakeholder Communication", "Escalation Resolution", "TAT / NSAT", "KPI Dashboards", "Generative AI"],
+  },
+  {
+    ...roleById("ahana"),
+    track: "Global Stakeholder Support · Service Operations",
+    location: "Electronic City, Bengaluru, India",
+    bullets: [
+      "Resolved 200+ hardware and software issues monthly for global teams across multiple time zones through tickets, email, and phone — building rapport and resolving concerns with empathy.",
+      "Maintained 99.2% SLA compliance by monitoring resolution metrics, reporting consistently, and adhering to process discipline.",
+      "Managed IT asset inventory for 5,000+ devices and supported hardware lifecycle planning with structured tracking and reporting.",
+      "Improved issue-resolution workflows and reporting visibility with internal teams; prepared daily compliance and support reports.",
+    ],
+    tags: ["Global Stakeholder Support", "SLA Compliance", "1:1 & Group Interactions", "Process Improvement", "Reporting"],
+  },
+  {
+    ...roleById("vserv"),
+    track: "Floor and Remote Support - User Enablement & Training",
+    location: "Kolkata, West Bengal, India",
+    bullets: [
+      "Resolved 150+ technical issues monthly while maintaining strong service quality, documentation standards, and a calm, empathetic approach to user concerns.",
+      "Trained junior engineers on documented troubleshooting practices and support workflows — hands-on experience with induction-style enablement and user onboarding.",
+      "Supported infrastructure installation and troubleshooting for 500+ users, sustaining average resolution time below 4 hours.",
+      "Created recurring compliance and operational reports used by service-management leads for decisions.",
+    ],
+    tags: ["User Enablement", "Induction & Training", "Documentation", "SLA Support", "Reporting"],
+  },
+];
+
+const tailoredSkills: SkillCategory[] = [
+  {
+    label: "Program & Learner Operations",
+    skills: [
+      { name: "Stakeholder Communication" }, { name: "1:1 & Group Interactions" },
+      { name: "Escalation Resolution" }, { name: "Ticket Resolution (TAT)" },
+      { name: "CSAT / NSAT Reporting" }, { name: "SLA Compliance" },
+      { name: "Process Improvement" }, { name: "User Enablement & Training" },
+    ],
+  },
+  {
+    label: "Metrics & Reporting",
+    skills: [
+      { name: "KPI Dashboards" }, { name: "TAT / MTTR / NSAT" },
+      { name: "SQL" }, { name: "Excel" }, { name: "Power BI" },
+      { name: "Tableau" }, { name: "DAX" }, { name: "Google Sheets" },
+    ],
+  },
+  {
+    label: "AI & Insights",
+    skills: [
+      { name: "Generative AI" }, { name: "Prompt Engineering" }, { name: "RAG" },
+      { name: "ChatGPT" }, { name: "Microsoft Copilot" }, { name: "AI-assisted Trend Detection" },
+    ],
+  },
+  {
+    label: "Collaboration Tools",
+    skills: [
+      { name: "Ticketing Systems" }, { name: "Email & Phone Support" },
+      { name: "Cross-functional Coordination" }, { name: "Documentation" },
+      { name: "LMS / Zoom / Salesforce / Slack (fast learner)" },
+    ],
+  },
+  {
+    label: "Languages & Web",
+    skills: [
+      { name: "Python" }, { name: "SQL" }, { name: "JavaScript" },
+      { name: "TypeScript" }, { name: "HTML5" }, { name: "CSS3" },
+    ],
+  },
+];
 
 const A4 = { width: 595.28, height: 841.89 };
 const margin = 44;
 const bottomLimit = 56;
+
+// Standard PDF fonts drop en/em dashes; normalise them for reliable ATS parsing.
+const clean = (text: string) =>
+  text.replace(/[\u2010-\u2015\u2212]/g, "-").replace(/\u2026/g, "...").replace(/\u00a0/g, " ");
+
+const drawText = (
+  page: PDFPage,
+  text: string,
+  options: Parameters<PDFPage["drawText"]>[1],
+) => page.drawText(clean(text), options);
 
 const color = {
   ink: rgb(0.118, 0.106, 0.294),
@@ -76,10 +174,16 @@ const color = {
 
 async function main() {
   const doc = await PDFDocument.create();
-  doc.setTitle("Aditya Kumar — Resume");
+  doc.setTitle("Aditya Kumar — Associate Program Manager Resume");
   doc.setAuthor("Aditya Kumar");
-  doc.setSubject("AI Engineer · Data & Operations");
-  doc.setKeywords(["AI", "Data Analytics", "Power BI", "Python", "SQL", "RAG"]);
+  doc.setSubject("Associate Program Manager · Learner Success & Program Operations");
+  doc.setKeywords([
+    "Associate Program Manager", "Learner Success", "Program Operations", "Online Education",
+    "Executive Education", "EdTech", "Customer Success", "Learner Engagement", "Cohort Support",
+    "Induction", "Escalation Resolution", "Ticket Resolution TAT", "CSAT", "NPS", "Retention",
+    "Completion Rate", "SLA Compliance", "Stakeholder Management", "LMS", "Zoom", "Salesforce",
+    "Slack", "US Time Zones", "Generative AI", "Data Analytics", "SQL", "Power BI", "Python",
+  ]);
   doc.setCreator("Portfolio OS resume generator");
   doc.setProducer("pdf-lib");
 
@@ -98,15 +202,15 @@ async function main() {
     page = doc.addPage([A4.width, A4.height]);
     pageNumber += 1;
     y = A4.height - margin - 10;
-    page.drawText(contact.name, {
+    drawText(page,contact.name, {
       x: margin,
       y: A4.height - 40,
       size: 8,
       font: fonts.bold,
       color: color.muted,
     });
-    page.drawText("AI Engineer · Data & Operations", {
-      x: A4.width - margin - fonts.regular.widthOfTextAtSize("AI Engineer · Data & Operations", 8),
+    drawText(page,contact.role, {
+      x: A4.width - margin - fonts.regular.widthOfTextAtSize(clean(contact.role), 8),
       y: A4.height - 40,
       size: 8,
       font: fonts.regular,
@@ -162,7 +266,7 @@ async function main() {
     const lines = wrap(text, font, size, width);
     ensure(lines.length * lineHeight + (options.gapAfter ?? 0));
     for (const line of lines) {
-      page.drawText(line, { x, y, size, font, color: tint });
+      drawText(page,line, { x, y, size, font, color: tint });
       y -= lineHeight;
     }
     if (options.gapAfter) y -= options.gapAfter;
@@ -171,7 +275,7 @@ async function main() {
   const section = (title: string) => {
     ensure(34);
     y -= 6;
-    page.drawText(title.toUpperCase(), {
+    drawText(page,title.toUpperCase(), {
       x: margin,
       y,
       size: 9,
@@ -197,7 +301,7 @@ async function main() {
     ensure(lines.length * lineHeight);
     page.drawCircle({ x: margin + 3.5, y: y + 3.3, size: 1.5, color: color.gold });
     for (const line of lines) {
-      page.drawText(line, { x, y, size, font: fonts.regular, color: color.body });
+      drawText(page,line, { x, y, size, font: fonts.regular, color: color.body });
       y -= lineHeight;
     }
     y -= 1.4;
@@ -236,21 +340,21 @@ async function main() {
     opacity: 0.22,
   });
 
-  page.drawText(contact.name, {
+  drawText(page,contact.name, {
     x: margin,
     y: A4.height - 52,
     size: 25,
     font: fonts.bold,
     color: color.white,
   });
-  page.drawText(contact.role, {
+  drawText(page,contact.role, {
     x: margin,
     y: A4.height - 70,
     size: 10,
     font: fonts.regular,
     color: rgb(0.867, 0.847, 1),
   });
-  page.drawText("4+ years · Python · SQL · Power BI · RAG · IT Operations", {
+  drawText(page,"4+ years · Stakeholder Support · Program Operations · CSAT / TAT · SQL · Power BI · AI Insights", {
     x: margin,
     y: A4.height - 84,
     size: 8,
@@ -259,38 +363,65 @@ async function main() {
   });
 
   const contactLine = `${contact.email}   ·   ${contact.phone}   ·   ${contact.location}`;
-  page.drawText(contactLine, {
+  drawText(page,contactLine, {
     x: margin,
     y: A4.height - 104,
     size: 8,
     font: fonts.regular,
     color: rgb(0.867, 0.847, 1),
   });
-  const linkLine = `${contact.linkedin}   ·   ${contact.github}`;
-  page.drawText(linkLine, {
-    x: A4.width - margin - fonts.regular.widthOfTextAtSize(linkLine, 8),
-    y: A4.height - 104,
-    size: 8,
-    font: fonts.regular,
-    color: rgb(0.749, 0.714, 0.965),
+  // Clickable LinkedIn / GitHub labels (text hyperlinks, not full URLs)
+  const linkSep = "   -   ";
+  const linkedinWidth = fonts.regular.widthOfTextAtSize(contact.linkedinLabel, 8);
+  const githubWidth = fonts.regular.widthOfTextAtSize(contact.githubLabel, 8);
+  const sepWidth = fonts.regular.widthOfTextAtSize(linkSep, 8);
+  const totalLinkWidth = linkedinWidth + sepWidth + githubWidth;
+  const linkX = A4.width - margin - totalLinkWidth;
+  const linkY = A4.height - 104;
+  drawText(page, contact.linkedinLabel, {
+    x: linkX, y: linkY, size: 8, font: fonts.regular, color: rgb(0.749, 0.714, 0.965),
   });
+  page.drawLine({ start: { x: linkX, y: linkY - 1.2 }, end: { x: linkX + linkedinWidth, y: linkY - 1.2 }, thickness: 0.4, color: rgb(0.749, 0.714, 0.965) });
+  drawText(page, linkSep, { x: linkX + linkedinWidth, y: linkY, size: 8, font: fonts.regular, color: rgb(0.749, 0.714, 0.965) });
+  drawText(page, contact.githubLabel, { x: linkX + linkedinWidth + sepWidth, y: linkY, size: 8, font: fonts.regular, color: rgb(0.749, 0.714, 0.965) });
+  page.drawLine({ start: { x: linkX + linkedinWidth + sepWidth, y: linkY - 1.2 }, end: { x: linkX + linkedinWidth + sepWidth + githubWidth, y: linkY - 1.2 }, thickness: 0.4, color: rgb(0.749, 0.714, 0.965) });
+  const addLinkAnnotation = (url: string, x: number, yPos: number, w: number, h: number) => {
+    const link = doc.context.register(
+      doc.context.obj({
+        Type: "Annot",
+        Subtype: "Link",
+        Rect: [x, yPos - 1.5, x + w, yPos + h],
+        Border: [0, 0, 0],
+        A: { S: "URI", URI: url },
+      }),
+    );
+    const annotsKey = PDFName.of("Annots");
+    const existing = page.node.get(annotsKey);
+    if (existing && existing instanceof PDFArray) { existing.push(link); }
+    else { page.node.set(annotsKey, doc.context.obj([link])); }
+  };
+  addLinkAnnotation(contact.linkedinUrl, linkX, linkY, linkedinWidth, 9);
+  addLinkAnnotation(contact.githubUrl, linkX + linkedinWidth + sepWidth, linkY, githubWidth, 9);
 
   y = A4.height - bannerHeight - 24;
 
   // ------------------------------------------------------------------ //
   // Summary                                                             //
   // ------------------------------------------------------------------ //
-  section("Profile");
+  section("Professional Summary");
   paragraph(summary, { gapAfter: 4 });
+
+  section("Core Competencies");
+  paragraph(coreCompetencies, { size: 8.3, gapAfter: 4 });
 
   // ------------------------------------------------------------------ //
   // Experience                                                          //
   // ------------------------------------------------------------------ //
-  section("Experience");
+  section("Professional Experience");
 
-  experience.roles.forEach((role, index) => {
+  tailoredRoles.forEach((role, index) => {
     ensure(74);
-    page.drawText(role.title, {
+    drawText(page,role.title, {
       x: margin,
       y,
       size: 10.5,
@@ -298,7 +429,7 @@ async function main() {
       color: color.ink,
     });
     const dateWidth = fonts.bold.widthOfTextAtSize(role.dateLabel, 7.4);
-    page.drawText(role.dateLabel, {
+    drawText(page,role.dateLabel, {
       x: A4.width - margin - dateWidth,
       y: y + 1,
       size: 7.4,
@@ -308,7 +439,7 @@ async function main() {
     y -= 12;
 
     const company = `${role.company} · ${role.location}`;
-    page.drawText(company, {
+    drawText(page,company, {
       x: margin,
       y,
       size: 8.4,
@@ -316,7 +447,7 @@ async function main() {
       color: color.accent,
     });
     y -= 10;
-    page.drawText(role.track, {
+    drawText(page,role.track, {
       x: margin,
       y,
       size: 8,
@@ -326,7 +457,7 @@ async function main() {
     y -= 11;
 
     role.bullets.forEach(bullet);
-    page.drawText(role.tags.join("  ·  "), {
+    drawText(page,role.tags.join("  ·  "), {
       x: margin,
       y,
       size: 7.2,
@@ -335,7 +466,7 @@ async function main() {
     });
     y -= 16;
 
-    if (index < experience.roles.length - 1) {
+    if (index < tailoredRoles.length - 1) {
       ensure(10);
       page.drawLine({
         start: { x: margin, y: y + 5 },
@@ -347,39 +478,21 @@ async function main() {
     }
   });
 
-  // ------------------------------------------------------------------ //
-  // Projects                                                            //
-  // ------------------------------------------------------------------ //
-  section("Selected Projects");
-  projects.projects.forEach((project) => {
-    ensure(30);
-    const label = `${project.title}`;
-    page.drawText(label, { x: margin, y, size: 9.2, font: fonts.bold, color: color.ink });
-    const meta = `${project.year} · ${project.tech.join(" · ")}`;
-    page.drawText(meta, {
-      x: A4.width - margin - fonts.regular.widthOfTextAtSize(meta, 7.3),
-      y: y + 1,
-      size: 7.3,
-      font: fonts.regular,
-      color: color.muted,
-    });
-    y -= 11;
-    paragraph(project.tagline, { size: 8.3, x: margin + 8, width: A4.width - margin * 2 - 8, gapAfter: 5 });
-  });
+  // Selected Projects section intentionally omitted for the targeted resume.
 
   // ------------------------------------------------------------------ //
   // Skills                                                              //
   // ------------------------------------------------------------------ //
   section("Technical Skills");
-  skills.categories.forEach((category) => {
+  tailoredSkills.forEach((category) => {
     ensure(16);
     const label = `${category.label}:`;
-    page.drawText(label, { x: margin, y, size: 8.2, font: fonts.bold, color: color.ink });
+    drawText(page,label, { x: margin, y, size: 8.2, font: fonts.bold, color: color.ink });
     const labelWidth = fonts.bold.widthOfTextAtSize(label, 8.2);
     const rest = category.skills.map((skill) => skill.name).join(" · ");
     const lines = wrap(rest, fonts.regular, 8.2, A4.width - margin * 2 - labelWidth - 6);
     lines.forEach((line, lineIndex) => {
-      page.drawText(line, {
+      drawText(page,line, {
         x: lineIndex === 0 ? margin + labelWidth + 5 : margin + labelWidth + 5,
         y: y - lineIndex * 10.5,
         size: 8.2,
@@ -396,17 +509,17 @@ async function main() {
   section("Education");
   profile.credentials.education.forEach((item) => {
     ensure(24);
-    page.drawText(item.degree, { x: margin, y, size: 8.8, font: fonts.bold, color: color.ink });
+    drawText(page,item.degree, { x: margin, y, size: 8.8, font: fonts.bold, color: color.ink });
     const period = `${item.period} · ${item.status}`;
-    page.drawText(period, {
-      x: A4.width - margin - fonts.regular.widthOfTextAtSize(period, 7.3),
+    drawText(page,period, {
+      x: A4.width - margin - fonts.regular.widthOfTextAtSize(clean(period), 7.3),
       y: y + 1,
       size: 7.3,
       font: fonts.regular,
       color: color.muted,
     });
     y -= 10.5;
-    page.drawText(item.school, { x: margin, y, size: 8.2, font: fonts.regular, color: color.body });
+    drawText(page,item.school, { x: margin, y, size: 8.2, font: fonts.regular, color: color.body });
     y -= 12;
   });
 
@@ -424,7 +537,7 @@ async function main() {
       const lines = wrap(cert, fonts.regular, 7.8, columnWidth - 10);
       page.drawCircle({ x: x + 3, y: cursor + 2.8, size: 1.4, color: color.gold });
       lines.forEach((line) => {
-        page.drawText(line, { x: x + 9, y: cursor, size: 7.8, font: fonts.regular, color: color.body });
+        drawText(page,line, { x: x + 9, y: cursor, size: 7.8, font: fonts.regular, color: color.body });
         cursor -= 10;
       });
       cursor -= 1.5;
@@ -445,7 +558,7 @@ async function main() {
       thickness: 0.5,
       color: color.line,
     });
-    currentPage.drawText(`${contact.name} — Resume`, {
+    currentPage.drawText(`${contact.name} - Resume`, {
       x: margin,
       y: 30,
       size: 7,

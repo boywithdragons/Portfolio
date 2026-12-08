@@ -28,3 +28,9 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
+.tmp-*
+Portfoli builder text.txt
+Requirement.txt
+public/JD.pdf
+public/resume V1.1.pdf
+Linkedin/

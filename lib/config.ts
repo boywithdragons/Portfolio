@@ -24,6 +24,11 @@ export const siteConfig = {
   },
   /** Optional: create a free Web3Forms key to receive the contact form by email. */
   web3formsKey: process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "",
+  /**
+   * Google Apps Script web app endpoint that appends phone-number requests to the private Google Sheet.
+   * Set via NEXT_PUBLIC_PHONE_FORM_ENDPOINT (injected from GitHub Secret at build time). Do NOT put the sheet link here.
+   */
+  phoneFormEndpoint: process.env.NEXT_PUBLIC_PHONE_FORM_ENDPOINT ?? "",
 } as const;
 
 /** Prefix public assets when the site is hosted under a GitHub Pages repo path. */

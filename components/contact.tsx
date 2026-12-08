@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import type { FormEvent } from "react";
+import { PhoneRequestModal } from "@/components/phone-request-modal";
 import { SectionHeading } from "@/components/section-heading";
 import { siteConfig } from "@/lib/config";
 
@@ -56,6 +57,7 @@ export function ContactSection() {
   const [copied, setCopied] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
   const [feedback, setFeedback] = useState("");
+  const [phoneModalOpen, setPhoneModalOpen] = useState(false);
 
   const copyEmail = async () => {
     try {
@@ -220,9 +222,10 @@ export function ContactSection() {
                 </button>
 
                 <div className="grid gap-2 sm:grid-cols-2">
-                  <a
-                    href={`mailto:${siteConfig.email}?subject=${encodeURIComponent(siteConfig.phoneRequestSubject)}`}
-                    className="group flex items-center gap-2.5 rounded-2xl border border-line bg-surface px-3.5 py-3 transition-colors hover:border-accent/45 hover:bg-accent/[0.04] powershell:rounded-[2px]"
+                  <button
+                    type="button"
+                    onClick={() => setPhoneModalOpen(true)}
+                    className="group flex items-center gap-2.5 rounded-2xl border border-line bg-surface px-3.5 py-3 text-left transition-colors hover:border-accent/45 hover:bg-accent/[0.04] powershell:rounded-[2px]"
                   >
                     <Phone className="h-4 w-4 shrink-0 text-accent" aria-hidden />
                     <span className="min-w-0">
@@ -233,7 +236,7 @@ export function ContactSection() {
                         Request phone number
                       </span>
                     </span>
-                  </a>
+                  </button>
                   <div className="flex items-center gap-2.5 rounded-2xl border border-line bg-surface px-3.5 py-3 powershell:rounded-[2px]">
                     <MapPin className="h-4 w-4 shrink-0 text-gold" aria-hidden />
                     <span className="min-w-0">

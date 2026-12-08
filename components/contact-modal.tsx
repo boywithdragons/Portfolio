@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Github, Linkedin, Mail, MessageCircle, Phone, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { PhoneRequestModal } from "@/components/phone-request-modal";
 import { siteConfig } from "@/lib/config";
 
 interface ContactModalProps {
@@ -14,6 +15,7 @@ interface ContactModalProps {
 
 export function ContactModal({ open, onClose, onGoToContact }: ContactModalProps) {
   const [mounted, setMounted] = useState(false);
+  const [phoneModalOpen, setPhoneModalOpen] = useState(false);
   const closeRef = useRef<HTMLButtonElement | null>(null);
   const previousFocus = useRef<HTMLElement | null>(null);
   const onCloseRef = useRef(onClose);
@@ -149,9 +151,10 @@ export function ContactModal({ open, onClose, onGoToContact }: ContactModalProps
                   </a>
                 </div>
 
-                <a
-                  href={`mailto:${siteConfig.email}?subject=${encodeURIComponent(siteConfig.phoneRequestSubject)}`}
-                  className="group flex items-center gap-3 rounded-2xl border border-line bg-surface px-3.5 py-3 transition-colors hover:border-accent/50 hover:bg-accent/5 powershell:rounded-[2px]"
+                <button
+                  type="button"
+                  onClick={() => { onClose(); window.setTimeout(() => setPhoneModalOpen(true), 180); }}
+                  className="group flex items-center gap-3 rounded-2xl border border-line bg-surface px-3.5 py-3 text-left transition-colors hover:border-accent/50 hover:bg-accent/5 powershell:rounded-[2px]"
                 >
                   <Phone className="h-4 w-4 shrink-0 text-accent" aria-hidden />
                   <span className="min-w-0 flex-1">
@@ -161,7 +164,7 @@ export function ContactModal({ open, onClose, onGoToContact }: ContactModalProps
                     <span className="block text-sm font-medium text-ink">Request phone number</span>
                   </span>
                   <ArrowRight className="h-3.5 w-3.5 shrink-0 text-muted transition-transform group-hover:translate-x-0.5" />
-                </a>
+                </button>
 
                 <a
                   href={siteConfig.whatsapp}

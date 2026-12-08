@@ -168,3 +168,41 @@ public/
 
 Personal portfolio — the copy, resume data, and artwork belong to Aditya Kumar. Code is shared for
 reference; please replace the personal content before reusing the template.
+
+
+## Phone number request form (private Google Sheet)
+
+The portfolio has a "Request phone number" button that opens a form (Organisation, Email, "Shall I connect with you in future?" checkbox). Submissions are sent to a **private** Google Sheet via a Google Apps Script web app endpoint.
+
+### Setup (one-time)
+
+1. Open the Google Sheet and set the header row (row 1) to:
+   - `Organisation` | `Email` | `Shall Connect` | `Timestamp`
+2. In the Sheet, go to **Extensions -> Apps Script** and paste this script:
+
+```js
+function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = JSON.parse(e.postData.contents);
+  sheet.appendRow([
+    data.organisation || '',
+    data.email || '',
+    data.shallConnect || 'No',
+    data.timestamp || new Date().toISOString()
+  ]);
+  return ContentService.createTextOutput(JSON.stringify({ ok: true }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+```
+
+3. Click **Deploy -> New deployment** -> type **Web app**.
+   - Execute as: **Me**
+   - Who has access: **Anyone** (the endpoint URL is kept secret; no sheet link is exposed in the client)
+4. Copy the Web app URL.
+5. In GitHub repo settings, add a repository secret:
+   - Name: `NEXT_PUBLIC_PHONE_FORM_ENDPOINT`
+   - Value: the Web app URL
+6. (For local dev) create a local `.env.local` (gitignored) with:
+   - `NEXT_PUBLIC_PHONE_FORM_ENDPOINT=<your web app url>`
+
+**Security note:** The Google Sheet link and the Apps Script endpoint are NOT hardcoded in client-facing source. The endpoint is injected at build time via a GitHub Secret / local env var. Keep the sheet private (only you have access).

@@ -46,6 +46,7 @@ jobs:
       - name: Build static export
         env:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.base.outputs.path }}
+          NEXT_PUBLIC_PHONE_FORM_ENDPOINT: ${{ secrets.NEXT_PUBLIC_PHONE_FORM_ENDPOINT }}
         run: npm run build
 
       - name: Disable Jekyll
