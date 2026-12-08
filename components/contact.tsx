@@ -49,7 +49,15 @@ const socials = [
     href: siteConfig.whatsapp,
     icon: MessageCircle,
     color: "#25d366",
-    wide: true,
+    wide: false,
+  },
+  {
+    label: "Telegram",
+    handle: "@boywithdragons",
+    href: "https://t.me/boywithdragons",
+    icon: "telegram" as const,
+    color: "#2AABEE",
+    wide: false,
   },
 ];
 
