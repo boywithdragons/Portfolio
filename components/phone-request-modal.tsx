@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { Check, Loader2, Phone, X } from "lucide-react";
+import { Check, Copy, Loader2, Phone, PhoneCall, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
@@ -22,10 +22,12 @@ export function PhoneRequestModal({ open, onClose }: PhoneRequestModalProps) {
   const [connect, setConnect] = useState<"Yes" | "No">("Yes");
   const [emailError, setEmailError] = useState("");
   const [formError, setFormError] = useState("");
+  const [phoneCopied, setPhoneCopied] = useState(false);
   const closeRef = useRef<HTMLButtonElement | null>(null);
   const previousFocus = useRef<HTMLElement | null>(null);
   const onCloseRef = useRef(onClose);
   const autoCloseRef = useRef<number | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     onCloseRef.current = onClose;
@@ -79,8 +81,23 @@ export function PhoneRequestModal({ open, onClose }: PhoneRequestModalProps) {
   useEffect(() => {
     return () => {
       if (autoCloseRef.current) window.clearTimeout(autoCloseRef.current);
+      if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
     };
   }, []);
+
+  const copyPhone = async () => {
+    try {
+      await navigator.clipboard.writeText("+917549237007");
+      setPhoneCopied(true);
+      if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(() => {
+        setPhoneCopied(false);
+        copyTimerRef.current = null;
+      }, 2000);
+    } catch {
+      setPhoneCopied(false);
+    }
+  };
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -202,13 +219,40 @@ export function PhoneRequestModal({ open, onClose }: PhoneRequestModalProps) {
                 <motion.div
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="mt-6 rounded-2xl border border-emerald-400/30 bg-emerald-500/5 px-4 py-5 text-center powershell:rounded-[2px]"
+                  className="mt-6 grid gap-3"
                 >
-                  <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-emerald-500/12 text-emerald-600 powershell:text-emerald-300">
-                    <Check className="h-5 w-5" aria-hidden />
+                  <p className="text-[13px] leading-relaxed text-emerald-700 powershell:text-emerald-300">
+                    ? Request sent! Aditya will be in touch.
+                  </p>
+
+                  <div className="rounded-2xl border border-line bg-surface-strong px-4 py-4 powershell:rounded-[2px]">
+                    <div className="flex items-center gap-3">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-accent/20 bg-accent/10 text-accent powershell:rounded-[2px]">
+                        <PhoneCall className="h-4 w-4" aria-hidden />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <p className="font-mono text-[9px] tracking-[0.14em] text-muted uppercase">Phone number</p>
+                        <a
+                          href="tel:+917549237007"
+                          className="mt-0.5 block text-lg font-semibold text-ink transition-colors hover:text-accent sm:text-xl"
+                        >
+                          +91 75492 37007
+                        </a>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={copyPhone}
+                        className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-2 text-[11px] font-semibold text-ink-soft transition-colors hover:border-accent/40 hover:text-accent powershell:rounded-[2px]"
+                      >
+                        {phoneCopied ? <Check className="h-3.5 w-3.5" aria-hidden /> : <Copy className="h-3.5 w-3.5" aria-hidden />}
+                        {phoneCopied ? "Copied!" : "Copy"}
+                      </button>
+                    </div>
                   </div>
-                  <p className="text-[14px] font-semibold text-ink">? Request sent! Aditya will be in touch.</p>
-                  <p className="mt-2 font-mono text-[9px] tracking-[0.08em] text-muted uppercase">This window will close automatically.</p>
+
+                  <p className="font-mono text-[10px] leading-relaxed tracking-[0.04em] text-muted">
+                    This number is shared only with you. Please keep it private.
+                  </p>
                 </motion.div>
               ) : (
                 <form onSubmit={handleSubmit} className="mt-5 grid gap-3" noValidate>
