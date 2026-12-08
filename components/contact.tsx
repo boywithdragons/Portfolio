@@ -414,6 +414,7 @@ export function ContactSection() {
           </motion.div>
         </div>
       </div>
+      <PhoneRequestModal open={phoneModalOpen} onClose={() => setPhoneModalOpen(false)} />
     </section>
   );
 }
