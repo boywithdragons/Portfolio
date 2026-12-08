@@ -1,10 +1,9 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { Check, Loader2, Phone, Send, X } from "lucide-react";
+import { Check, Loader2, Phone, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { siteConfig } from "@/lib/config";
 
 interface PhoneRequestModalProps {
   open: boolean;
@@ -13,13 +12,20 @@ interface PhoneRequestModalProps {
 
 type Status = "idle" | "sending" | "success" | "error";
 
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export function PhoneRequestModal({ open, onClose }: PhoneRequestModalProps) {
   const [mounted, setMounted] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
-  const [feedback, setFeedback] = useState("");
+  const [email, setEmail] = useState("");
+  const [company, setCompany] = useState("");
+  const [connect, setConnect] = useState<"Yes" | "No">("Yes");
+  const [emailError, setEmailError] = useState("");
+  const [formError, setFormError] = useState("");
   const closeRef = useRef<HTMLButtonElement | null>(null);
   const previousFocus = useRef<HTMLElement | null>(null);
   const onCloseRef = useRef(onClose);
+  const autoCloseRef = useRef<number | null>(null);
 
   useEffect(() => {
     onCloseRef.current = onClose;
@@ -27,8 +33,29 @@ export function PhoneRequestModal({ open, onClose }: PhoneRequestModalProps) {
 
   useEffect(() => setMounted(true), []);
 
+  const resetForm = () => {
+    setStatus("idle");
+    setEmail("");
+    setCompany("");
+    setConnect("Yes");
+    setEmailError("");
+    setFormError("");
+    if (autoCloseRef.current) {
+      window.clearTimeout(autoCloseRef.current);
+      autoCloseRef.current = null;
+    }
+  };
+
+  const handleClose = () => {
+    resetForm();
+    onCloseRef.current();
+  };
+
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      resetForm();
+      return;
+    }
     previousFocus.current = document.activeElement as HTMLElement | null;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -36,7 +63,7 @@ export function PhoneRequestModal({ open, onClose }: PhoneRequestModalProps) {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
-        onCloseRef.current();
+        handleClose();
       }
     };
     window.addEventListener("keydown", onKey);
@@ -46,68 +73,59 @@ export function PhoneRequestModal({ open, onClose }: PhoneRequestModalProps) {
       document.body.style.overflow = previousOverflow;
       previousFocus.current?.focus?.();
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
   useEffect(() => {
-    if (!open) {
-      setStatus("idle");
-      setFeedback("");
-    }
-  }, [open]);
+    return () => {
+      if (autoCloseRef.current) window.clearTimeout(autoCloseRef.current);
+    };
+  }, []);
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const form = event.currentTarget;
-    const data = new FormData(form);
-    const organisation = String(data.get("organisation") ?? "").trim();
-    const email = String(data.get("email") ?? "").trim();
-    const shallConnect = data.get("shallConnect") === "on";
+    setEmailError("");
+    setFormError("");
 
-    if (!organisation || !email) {
-      setStatus("error");
-      setFeedback("Please fill in your organisation name and email address.");
+    const trimmedEmail = email.trim();
+    const trimmedCompany = company.trim();
+
+    if (!trimmedEmail || !EMAIL_RE.test(trimmedEmail)) {
+      setEmailError("Please enter a valid email address.");
       return;
     }
 
-    const endpoint = siteConfig.phoneFormEndpoint;
+    const endpoint = process.env.NEXT_PUBLIC_PHONE_FORM_ENDPOINT;
     if (!endpoint) {
-      // Fallback: open mail client with the details prefilled (no sensitive data exposed).
-      const subject = encodeURIComponent(siteConfig.phoneRequestSubject);
-      const body = encodeURIComponent(
-        `Organisation: ${organisation}\nEmail: ${email}\nShall I connect with you in future?: ${shallConnect ? "Yes" : "No"}`
-      );
-      window.location.href = `mailto:${siteConfig.email}?subject=${subject}&body=${body}`;
-      setStatus("success");
-      setFeedback("Your mail app should open with the request ready to send.");
-      form.reset();
+      setStatus("error");
+      setFormError("Form unavailable right now. Please email adi.mech.32@gmail.com.");
       return;
     }
 
     setStatus("sending");
-    setFeedback("");
-
     try {
-      // Use no-cors friendly submission for Google Apps Script web apps.
-      await fetch(endpoint, {
+      const response = await fetch(endpoint, {
         method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          organisation,
-          email,
-          shallConnect: shallConnect ? "Yes" : "No",
-          timestamp: new Date().toISOString(),
+          email: trimmedEmail,
+          company: trimmedCompany,
+          connect,
         }),
       });
 
+      const data = (await response.json()) as { status?: string };
+      if (!response.ok || data?.status !== "ok") {
+        throw new Error("Request failed");
+      }
+
       setStatus("success");
-      setFeedback("Thanks! Your request has been shared. Aditya will get back to you soon.");
-      form.reset();
+      autoCloseRef.current = window.setTimeout(() => {
+        handleClose();
+      }, 3000);
     } catch {
       setStatus("error");
-      setFeedback(
-        `Something went wrong. Please email ${siteConfig.email} directly and it will still land.`
-      );
+      setFormError("Something went wrong. Please email adi.mech.32@gmail.com directly.");
     }
   };
 
@@ -125,8 +143,8 @@ export function PhoneRequestModal({ open, onClose }: PhoneRequestModalProps) {
         >
           <motion.button
             type="button"
-            aria-label="Close phone request form"
-            onClick={onClose}
+            aria-label="Close request phone number form"
+            onClick={handleClose}
             className="absolute inset-0 bg-[#14102e]/45 backdrop-blur-[6px]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -153,7 +171,7 @@ export function PhoneRequestModal({ open, onClose }: PhoneRequestModalProps) {
             <button
               ref={closeRef}
               type="button"
-              onClick={onClose}
+              onClick={handleClose}
               aria-label="Close"
               className="absolute top-4 right-4 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-line bg-surface text-muted transition-colors hover:border-line-strong hover:text-ink powershell:rounded-[2px]"
             >
@@ -166,94 +184,133 @@ export function PhoneRequestModal({ open, onClose }: PhoneRequestModalProps) {
               </span>
 
               <p className="mb-2 font-mono text-[10px] tracking-[0.2em] text-accent uppercase">
-                Phone request
+                Direct contact
               </p>
               <h2 id="phone-modal-title" className="text-2xl font-bold tracking-tight text-ink">
-                Request a phone connect.
+                Request Phone Number
               </h2>
               <p id="phone-modal-copy" className="mt-2.5 text-sm leading-relaxed text-muted">
-                Share your details and Aditya will reach out directly.
+                Aditya will reach out to you directly.
               </p>
 
-              <form onSubmit={handleSubmit} className="mt-5 grid gap-3">
-                <label className="block">
-                  <span className="mb-1.5 block font-mono text-[9px] font-semibold tracking-[0.14em] text-muted uppercase">
-                    Organisation name
-                  </span>
-                  <input
-                    name="organisation"
-                    type="text"
-                    required
-                    placeholder="Your organisation"
-                    className="w-full rounded-xl border border-line bg-surface-solid px-3.5 py-2.5 text-[13px] text-ink placeholder:text-muted/55 transition-colors focus:border-accent/60 focus:outline-none powershell:rounded-[2px]"
-                  />
-                </label>
-
-                <label className="block">
-                  <span className="mb-1.5 block font-mono text-[9px] font-semibold tracking-[0.14em] text-muted uppercase">
-                    Email address
-                  </span>
-                  <input
-                    name="email"
-                    type="email"
-                    autoComplete="email"
-                    required
-                    placeholder="you@company.com"
-                    className="w-full rounded-xl border border-line bg-surface-solid px-3.5 py-2.5 text-[13px] text-ink placeholder:text-muted/55 transition-colors focus:border-accent/60 focus:outline-none powershell:rounded-[2px]"
-                  />
-                </label>
-
-                <label className="flex items-start gap-3 rounded-xl border border-line bg-surface px-3.5 py-3 text-sm text-ink-soft powershell:rounded-[2px]">
-                  <input
-                    name="shallConnect"
-                    type="checkbox"
-                    className="mt-0.5 h-4 w-4 rounded border-line accent-[var(--accent)]"
-                  />
-                  <span className="leading-relaxed">Shall I connect with you in future?</span>
-                </label>
-
-                <button
-                  type="submit"
-                  disabled={status === "sending"}
-                  className="group mt-1 inline-flex items-center justify-center gap-2 rounded-full bg-accent px-5 py-2.5 text-[12.5px] font-semibold text-accent-ink transition-all hover:brightness-110 hover:shadow-[0_14px_34px_-14px_var(--glow)] disabled:cursor-not-allowed disabled:opacity-70 powershell:rounded-[2px]"
+              {!process.env.NEXT_PUBLIC_PHONE_FORM_ENDPOINT && status !== "success" ? (
+                <div className="mt-6 rounded-2xl border border-red-400/30 bg-red-500/5 px-4 py-4 text-[13px] leading-relaxed text-red-600 powershell:rounded-[2px] powershell:text-red-300">
+                  Form unavailable right now. Please email adi.mech.32@gmail.com.
+                </div>
+              ) : status === "success" ? (
+                <motion.div
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="mt-6 rounded-2xl border border-emerald-400/30 bg-emerald-500/5 px-4 py-5 text-center powershell:rounded-[2px]"
                 >
-                  {status === "sending" ? (
-                    <>
-                      <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden />
-                      Sending
-                    </>
-                  ) : (
-                    <>
-                      Submit request
-                      <Send className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
-                    </>
-                  )}
-                </button>
-
-                <AnimatePresence>
-                  {feedback ? (
-                    <motion.p
-                      key={feedback}
-                      initial={{ opacity: 0, y: -6, height: 0 }}
-                      animate={{ opacity: 1, y: 0, height: "auto" }}
-                      exit={{ opacity: 0, y: -6, height: 0 }}
-                      role="status"
-                      className={`flex items-start gap-2 rounded-xl border px-3 py-2.5 text-[11.5px] leading-relaxed powershell:rounded-[2px] ${
-                        status === "error"
-                          ? "border-red-400/30 bg-red-500/5 text-red-600 powershell:text-red-300"
-                          : "border-emerald-400/30 bg-emerald-500/5 text-emerald-700 powershell:text-emerald-300"
+                  <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-emerald-500/12 text-emerald-600 powershell:text-emerald-300">
+                    <Check className="h-5 w-5" aria-hidden />
+                  </div>
+                  <p className="text-[14px] font-semibold text-ink">? Request sent! Aditya will be in touch.</p>
+                  <p className="mt-2 font-mono text-[9px] tracking-[0.08em] text-muted uppercase">This window will close automatically.</p>
+                </motion.div>
+              ) : (
+                <form onSubmit={handleSubmit} className="mt-5 grid gap-3" noValidate>
+                  <label className="block">
+                    <span className="mb-1.5 block font-mono text-[9px] font-semibold tracking-[0.14em] text-muted uppercase">
+                      Your email <span className="text-accent">*</span>
+                    </span>
+                    <input
+                      name="email"
+                      type="email"
+                      autoComplete="email"
+                      required
+                      value={email}
+                      onChange={(e) => {
+                        setEmail(e.target.value);
+                        if (emailError) setEmailError("");
+                      }}
+                      placeholder="you@company.com"
+                      aria-invalid={emailError ? true : undefined}
+                      aria-describedby={emailError ? "phone-email-error" : undefined}
+                      className={`w-full rounded-xl border bg-surface-solid px-3.5 py-2.5 text-[13px] text-ink placeholder:text-muted/55 transition-colors focus:outline-none powershell:rounded-[2px] ${
+                        emailError ? "border-red-400/50 focus:border-red-400/70" : "border-line focus:border-accent/60"
                       }`}
-                    >
-                      {status === "error" ? (
-                        <span aria-hidden className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-current" />
-                      ) : (
-                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
-                      )}
-                      {feedback}
-                    </motion.p>
-                  ) : null}
-                </AnimatePresence>
-              </form>
+                    />
+                    {emailError ? (
+                      <p id="phone-email-error" role="alert" className="mt-1.5 text-[11px] leading-relaxed text-red-600 powershell:text-red-300">
+                        {emailError}
+                      </p>
+                    ) : null}
+                  </label>
+
+                  <label className="block">
+                    <span className="mb-1.5 block font-mono text-[9px] font-semibold tracking-[0.14em] text-muted uppercase">
+                      Your company
+                    </span>
+                    <input
+                      name="company"
+                      type="text"
+                      autoComplete="organization"
+                      value={company}
+                      onChange={(e) => setCompany(e.target.value)}
+                      placeholder="Company name (optional)"
+                      className="w-full rounded-xl border border-line bg-surface-solid px-3.5 py-2.5 text-[13px] text-ink placeholder:text-muted/55 transition-colors focus:border-accent/60 focus:outline-none powershell:rounded-[2px]"
+                    />
+                  </label>
+
+                  <div className="rounded-xl border border-line bg-surface px-3.5 py-3 powershell:rounded-[2px]">
+                    <span className="block text-[13px] leading-relaxed text-ink-soft">
+                      Shall I connect with you later anytime?
+                    </span>
+                    <div className="mt-2.5 inline-flex items-center gap-1 rounded-full border border-line bg-surface-solid p-1 powershell:rounded-[2px]">
+                      {(["Yes", "No"] as const).map((option) => {
+                        const active = connect === option;
+                        return (
+                          <button
+                            key={option}
+                            type="button"
+                            onClick={() => setConnect(option)}
+                            aria-pressed={active}
+                            className={`min-w-[64px] rounded-full px-3 py-1.5 text-[11px] font-semibold tracking-wide transition-all powershell:rounded-[2px] ${
+                              active
+                                ? "bg-accent text-accent-ink shadow-[0_8px_20px_-10px_var(--glow)]"
+                                : "text-muted hover:text-ink"
+                            }`}
+                          >
+                            {option.toUpperCase()}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={status === "sending"}
+                    className="group mt-1 inline-flex items-center justify-center gap-2 rounded-full bg-accent px-5 py-2.5 text-[12.5px] font-semibold text-accent-ink transition-all hover:brightness-110 hover:shadow-[0_14px_34px_-14px_var(--glow)] disabled:cursor-not-allowed disabled:opacity-70 powershell:rounded-[2px]"
+                  >
+                    {status === "sending" ? (
+                      <>
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden />
+                        Sending...
+                      </>
+                    ) : (
+                      "Send Request"
+                    )}
+                  </button>
+
+                  <AnimatePresence>
+                    {formError ? (
+                      <motion.p
+                        key={formError}
+                        initial={{ opacity: 0, y: -6, height: 0 }}
+                        animate={{ opacity: 1, y: 0, height: "auto" }}
+                        exit={{ opacity: 0, y: -6, height: 0 }}
+                        role="status"
+                        className="rounded-xl border border-red-400/30 bg-red-500/5 px-3 py-2.5 text-[11.5px] leading-relaxed text-red-600 powershell:rounded-[2px] powershell:text-red-300"
+                      >
+                        {formError}
+                      </motion.p>
+                    ) : null}
+                  </AnimatePresence>
+                </form>
+              )}
 
               <p className="mt-4 font-mono text-[8.5px] leading-relaxed tracking-[0.06em] text-muted uppercase">
                 Your details are sent privately to Aditya and are not shown publicly.
