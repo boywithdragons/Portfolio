@@ -104,9 +104,10 @@ export function PhoneRequestModal({ open, onClose }: PhoneRequestModalProps) {
 
     setStatus("sending");
     try {
+      // text/plain keeps this a simple CORS request (no preflight), while body remains JSON.
       const response = await fetch(endpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({
           email: trimmedEmail,
           company: trimmedCompany,

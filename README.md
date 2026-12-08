@@ -172,12 +172,12 @@ reference; please replace the personal content before reusing the template.
 
 ## Phone number request form (private Google Sheet)
 
-The portfolio has a "Request phone number" button that opens a form (Organisation, Email, "Shall I connect with you in future?" checkbox). Submissions are sent to a **private** Google Sheet via a Google Apps Script web app endpoint.
+The portfolio has a "Request phone number" button that opens a modal form (Email, Company, "Shall I connect with you later anytime?" YES/NO). Submissions are sent to a **private** Google Sheet via a Google Apps Script web app endpoint.
 
 ### Setup (one-time)
 
 1. Open the Google Sheet and set the header row (row 1) to:
-   - `Organisation` | `Email` | `Shall Connect` | `Timestamp`
+   - `Email` | `Company` | `Connect` | `Timestamp`
 2. In the Sheet, go to **Extensions -> Apps Script** and paste this script:
 
 ```js
@@ -185,12 +185,13 @@ function doPost(e) {
   var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
   var data = JSON.parse(e.postData.contents);
   sheet.appendRow([
-    data.organisation || '',
     data.email || '',
-    data.shallConnect || 'No',
-    data.timestamp || new Date().toISOString()
+    data.company || '',
+    data.connect || 'Yes',
+    new Date().toISOString()
   ]);
-  return ContentService.createTextOutput(JSON.stringify({ ok: true }))
+  return ContentService
+    .createTextOutput(JSON.stringify({ status: "ok" }))
     .setMimeType(ContentService.MimeType.JSON);
 }
 ```
