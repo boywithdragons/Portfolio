@@ -191,7 +191,7 @@ export function ProjectsSection() {
 
                               <div className="mt-6 flex flex-wrap items-center gap-2">
                                 <a
-                                  href={project.links.live}
+                                  href={project.links.live.startsWith("/") ? asset(project.links.live) : project.links.live}
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2.5 text-xs font-semibold text-accent-ink transition-all hover:brightness-110 hover:shadow-[0_12px_30px_-12px_var(--glow)] powershell:rounded-[2px]"

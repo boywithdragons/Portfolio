@@ -146,6 +146,29 @@ const tailoredSkills: SkillCategory[] = [
   },
 ];
 
+
+const selectedProjects = [
+  {
+    title: "Voice of Customer",
+    meta: "2025 | n8n | Gemini | Qdrant | Airtable",
+    detail: "A customer feedback pipeline that RICE-scores issues and routes high-priority ones to PM approval via Slack - with PII redaction before any LLM call.",
+  },
+  {
+    title: "RAG based ChatBot for Mutual Funds",
+    meta: "2025 | Python | RAG | ChromaDB | Groq | Streamlit",
+    detail: "A facts-only RAG assistant over 5 HDFC mutual fund schemes - answers in <=3 sentences, cites one source, and refuses to advise. 72/72 eval questions passed.",
+  },
+  {
+    title: "Enterprise Customer Support AI Copilot",
+    meta: "2026 | Python | FastAPI | React | SQLite",
+    detail: "PRD-driven prototype: grounded draft replies, PII masking, human approval gate, and an append-only audit trail. Includes RICE-scored feature backlog.",
+  },
+  {
+    title: "Fake News Detection with ML",
+    meta: "2024 | Python | Scikit-learn | NLP | Pandas",
+    detail: "End-to-end fake news classifier with TF-IDF, multiple model comparison, and a production-ready Python script alongside the Jupyter notebook.",
+  },
+];
 const A4 = { width: 595.28, height: 841.89 };
 const margin = 44;
 const bottomLimit = 56;
@@ -478,29 +501,52 @@ async function main() {
     }
   });
 
-  // Selected Projects section intentionally omitted for the targeted resume.
+  // Force page 2 for Technical Skills so page 1 ends cleanly at Experience.
+  addPage();
 
   // ------------------------------------------------------------------ //
   // Skills                                                              //
   // ------------------------------------------------------------------ //
   section("Technical Skills");
-  tailoredSkills.forEach((category) => {
-    ensure(16);
-    const label = `${category.label}:`;
-    drawText(page,label, { x: margin, y, size: 8.2, font: fonts.bold, color: color.ink });
-    const labelWidth = fonts.bold.widthOfTextAtSize(label, 8.2);
-    const rest = category.skills.map((skill) => skill.name).join(" · ");
-    const lines = wrap(rest, fonts.regular, 8.2, A4.width - margin * 2 - labelWidth - 6);
-    lines.forEach((line, lineIndex) => {
-      drawText(page,line, {
-        x: lineIndex === 0 ? margin + labelWidth + 5 : margin + labelWidth + 5,
-        y: y - lineIndex * 10.5,
-        size: 8.2,
-        font: fonts.regular,
-        color: color.body,
+  {
+    const labelSize = 8.2;
+    const labelColWidth = Math.max(...tailoredSkills.map((c) => fonts.bold.widthOfTextAtSize(`${c.label}:`, labelSize))) + 10;
+    tailoredSkills.forEach((category) => {
+      ensure(16);
+      const label = `${category.label}:`;
+      drawText(page, label, { x: margin, y, size: labelSize, font: fonts.bold, color: color.ink });
+      const rest = category.skills.map((skill) => skill.name).join("  -  ");
+      const lines = wrap(rest, fonts.regular, labelSize, A4.width - margin * 2 - labelColWidth);
+      lines.forEach((line, lineIndex) => {
+        drawText(page, line, {
+          x: margin + labelColWidth,
+          y: y - lineIndex * 10.8,
+          size: labelSize,
+          font: fonts.regular,
+          color: color.body,
+        });
       });
+      y -= Math.max(lines.length, 1) * 10.8 + 3;
     });
-    y -= Math.max(lines.length, 1) * 10.5 + 2;
+  }
+
+  // ------------------------------------------------------------------ //
+  // Selected Projects                                                   //
+  // ------------------------------------------------------------------ //
+  section("Selected Projects");
+  selectedProjects.forEach((project, index) => {
+    ensure(34);
+    drawText(page, project.title, { x: margin, y, size: 9.2, font: fonts.bold, color: color.ink });
+    const metaWidth = fonts.regular.widthOfTextAtSize(clean(project.meta), 7.2);
+    drawText(page, project.meta, {
+      x: A4.width - margin - metaWidth,
+      y: y + 1,
+      size: 7.2,
+      font: fonts.regular,
+      color: color.muted,
+    });
+    y -= 11;
+    paragraph(project.detail, { size: 8.2, x: margin, width: A4.width - margin * 2, gapAfter: index === selectedProjects.length - 1 ? 2 : 6 });
   });
 
   // ------------------------------------------------------------------ //
@@ -509,9 +555,9 @@ async function main() {
   section("Education");
   profile.credentials.education.forEach((item) => {
     ensure(24);
-    drawText(page,item.degree, { x: margin, y, size: 8.8, font: fonts.bold, color: color.ink });
-    const period = `${item.period} · ${item.status}`;
-    drawText(page,period, {
+    drawText(page, item.degree, { x: margin, y, size: 8.8, font: fonts.bold, color: color.ink });
+    const period = `${item.period} - ${item.status}`;
+    drawText(page, period, {
       x: A4.width - margin - fonts.regular.widthOfTextAtSize(clean(period), 7.3),
       y: y + 1,
       size: 7.3,
@@ -519,7 +565,7 @@ async function main() {
       color: color.muted,
     });
     y -= 10.5;
-    drawText(page,item.school, { x: margin, y, size: 8.2, font: fonts.regular, color: color.body });
+    drawText(page, item.school, { x: margin, y, size: 8.2, font: fonts.regular, color: color.body });
     y -= 12;
   });
 

@@ -2,179 +2,183 @@
   "meta": {
     "name": "Projects",
     "description": "Featured projects, what they do, and the stack behind them.",
-    "updated": "2026-11-12"
+    "updated": "2026-12-08"
   },
   "projects": [
     {
-      "id": "ops-pulse",
+      "id": "voice-of-customer",
       "number": "01",
-      "title": "OpsPulse",
-      "tagline": "An IT support command center that turns ticket noise into one trusted decision screen.",
-      "description": "OpsPulse is a Power BI reporting system built around the metrics an IT operations team actually gets asked about: TAT, NSAT, MTTR, SLA compliance, and repeat-incident rate. It consolidates SQL extracts, applies a governed DAX layer, and presents a leadership summary alongside drill-downs into queue, region, and root-cause category.",
-      "role": "Design Â· Data modelling Â· Reporting",
+      "title": "Voice of Customer",
+      "tagline": "An n8n workflow that turns raw customer feedback into RICE-scored, PII-redacted product decisions with human-in-the-loop PM approval.",
+      "description": "Voice of Customer is an n8n automation that ingests feedback from multiple channels, redacts PII and secrets before any LLM call, deduplicates similar feedback semantically in Qdrant, and scores issues with an ARR-weighted RICE model. Only high-priority items trigger a Slack approval message so a PM can act with context instead of noise.",
+      "role": "Workflow Design � LLM Integration � PM Tooling",
       "year": "2025",
       "features": [
-        "Automated SQL-to-Power BI refresh with validation checks before publish",
-        "DAX measure library so every team sees the same TAT, NSAT, and MTTR definitions",
-        "SLA heatmap and root-cause drilldowns for weekly operations reviews",
-        "One-page leadership summary with the three decisions that need attention"
+        "Multi-channel intake via n8n Form Trigger or webhook POST endpoint",
+        "PII and secret redaction before any LLM call (masks emails, phones, cards, JWTs, API keys)",
+        "Semantic deduplication with Qdrant � similar feedback bumps Mention_Count instead of creating duplicates",
+        "ARR-weighted RICE scoring; Slack approval message fires only when score meets threshold"
       ],
       "impact": [
         {
-          "value": "8h â†’ 6h",
-          "label": "Resolution time surfaced"
+          "value": "Free tier",
+          "label": "Runs on free tiers: Google AI Studio, Qdrant Cloud, Airtable, Slack"
         },
         {
-          "value": "âˆ’40%",
-          "label": "Repeat incidents"
+          "value": "RICE",
+          "label": "Automated priority scoring"
         },
         {
-          "value": "1 view",
-          "label": "Single KPI source"
+          "value": "Human gate",
+          "label": "PM approval before action"
         }
       ],
       "tech": [
-        "Power BI",
-        "DAX",
-        "SQL",
-        "Excel"
+        "n8n",
+        "Gemini",
+        "Qdrant",
+        "Airtable",
+        "Slack",
+        "Python"
       ],
       "links": {
-        "live": "https://github.com/boywithdragons/",
-        "source": "https://github.com/boywithdragons/"
+        "live": "/projects/voice-of-customer/",
+        "source": "https://github.com/boywithdragons/Voice-of-Customers"
       },
-      "image": "/projects/ops-pulse.svg",
-      "imageLink": "https://github.com/boywithdragons/",
-      "imageAlt": "OpsPulse dashboard preview with KPI cards, trend line and category breakdown"
+      "image": "/projects/voice-of-customer.svg",
+      "imageLink": "https://github.com/boywithdragons/Voice-of-Customers",
+      "imageAlt": "Voice of Customer workflow preview showing feedback intake, RICE scoring, and Slack approval"
     },
     {
-      "id": "ticket-triage-ai",
+      "id": "rag-mutual-funds-chatbot",
       "number": "02",
-      "title": "TicketTriage AI",
-      "tagline": "A grounded RAG copilot that suggests the next best action â€” and never invents an answer.",
-      "description": "TicketTriage AI retrieves resolution guidance from a curated library of SOPs and past tickets, then summarizes the next best action for a support engineer. The strict rule is simple: no supporting source, no answer. Every response carries a citation, and low-confidence questions are routed to a human instead of guessed.",
-      "role": "Prompt design Â· Retrieval Â· Evaluation",
+      "title": "RAG based ChatBot for Mutual Funds",
+      "tagline": "A retrieval-augmented Q&A assistant over HDFC Mutual Fund scheme pages � answers factual questions, cites one source per answer, and refuses to advise, predict, or compare.",
+      "description": "This RAG assistant answers factual questions over 5 HDFC Mutual Fund schemes using a curated corpus of 133 chunks. It applies input guardrails before the LLM is called, returns concise grounded answers with exactly one source link and a freshness date, and refuses advice, predictions, or out-of-corpus requests.",
+      "role": "RAG Architecture � Retrieval Design � Evaluation",
       "year": "2025",
       "features": [
-        "TF-IDF + keyword retrieval over a versioned SOP knowledge base",
-        "Citation-first answers with confidence bands and a strict no-source fallback",
-        "Severity and queue routing suggestions based on ticket metadata",
-        "Feedback loop that flags weak retrievals for KB improvement"
+        "Covers 5 HDFC schemes (Large Cap, Flexi Cap, ELSS, Small Cap, Balanced Advantage) with 133 curated chunks",
+        "Input guardrails block PII, advice requests, and off-corpus questions before LLM is ever called",
+        "Every answer: at most 3 sentences, exactly one source link, a \"Last updated from sources\" date",
+        "Evaluation harness with 72 core + adversarial questions; 100% citation validity and refusal correctness"
       ],
       "impact": [
         {
-          "value": "Cite-first",
-          "label": "Answer policy"
+          "value": "133 chunks",
+          "label": "Curated corpus"
         },
         {
-          "value": "0",
-          "label": "Uncited responses"
+          "value": "72/72",
+          "label": "Eval questions passed"
         },
         {
-          "value": "24/7",
-          "label": "Guided triage"
+          "value": "0 hallucinations",
+          "label": "Grounded answers only"
         }
       ],
       "tech": [
         "Python",
         "RAG",
-        "Prompt Engineering",
-        "SQL",
-        "Next.js"
+        "ChromaDB",
+        "Groq",
+        "Streamlit",
+        "Sentence-Transformers"
       ],
       "links": {
-        "live": "https://github.com/boywithdragons/",
-        "source": "https://github.com/boywithdragons/"
+        "live": "/projects/rag-mutual-funds-chatbot/",
+        "source": "https://github.com/boywithdragons/RAG-based-chat-BOT-for-Mutal-Funds"
       },
-      "image": "/projects/ticket-triage.svg",
-      "imageLink": "https://github.com/boywithdragons/",
-      "imageAlt": "TicketTriage AI interface showing a retrieved answer with citations"
+      "image": "/projects/rag-mutual-funds-chatbot.svg",
+      "imageLink": "https://github.com/boywithdragons/RAG-based-chat-BOT-for-Mutal-Funds",
+      "imageAlt": "RAG mutual funds chatbot preview showing a grounded answer with a cited source"
     },
     {
-      "id": "sla-sentinel",
+      "id": "enterprise-support-ai-copilot",
       "number": "03",
-      "title": "SLA Sentinel",
-      "tagline": "An early-warning system for SLA breaches, shift handovers, and the metrics behind them.",
-      "description": "SLA Sentinel watches open tickets against their SLA clocks and surfaces the ones likely to breach before they do. Built with Python, Pandas, and Plotly, it produces a shift-handover digest with aging queues, breach-risk scores, and the context a next engineer needs to take over without rereading the whole ticket.",
-      "role": "Analytics Â· Automation Â· Visualization",
-      "year": "2024",
+      "title": "Enterprise Customer Support AI Copilot",
+      "tagline": "A portfolio-ready prototype for an enterprise AI copilot PRD � grounded draft replies, mandatory human approval, PII redaction before LLM, append-only audit trail, and a Team Lead dashboard.",
+      "description": "This prototype turns an enterprise support copilot PRD into a working demo. It masks PII before generation, drafts grounded replies for agent review, requires an explicit Approve/Edit/Reject human action before anything is sent, and records every step in an append-only audit log with a Team Lead KPI dashboard.",
+      "role": "Product Design � AI Prototype � PRD + Feature Backlog",
+      "year": "2026",
       "features": [
-        "Rolling SLA compliance calculation across queues, priority, and region",
-        "Breach-risk scoring using age, priority, and historical resolution time",
-        "Shift-handover digest generated from live ticket data",
-        "Interactive Plotly drilldowns for weekly operational reviews"
+        "PII masked before every LLM generation call (regex + optional Presidio)",
+        "Approve / Edit / Reject gate � nothing is sent without a human action",
+        "Append-only SQLite audit log and KPI dashboard for Team Leads",
+        "Zero-dependency stdlib server; works via GitHub Pages static demo with no backend"
       ],
       "impact": [
         {
-          "value": "99.2%",
-          "label": "SLA compliance sustained"
+          "value": "11/11",
+          "label": "Unit tests passing"
         },
         {
-          "value": "4h",
-          "label": "Average resolution time"
+          "value": "31/31",
+          "label": "Package audit checks"
         },
         {
-          "value": "Daily",
-          "label": "Handover automation"
+          "value": "Human gate",
+          "label": "No auto-send without approval"
         }
       ],
       "tech": [
         "Python",
-        "Pandas",
-        "Plotly",
-        "SQL",
-        "Power BI"
+        "FastAPI",
+        "React",
+        "SQLite",
+        "PRD",
+        "RICE"
       ],
       "links": {
-        "live": "https://github.com/boywithdragons/",
-        "source": "https://github.com/boywithdragons/"
+        "live": "/projects/enterprise-support-ai-copilot/",
+        "source": "https://github.com/boywithdragons/Enterprise-Generative-AI-Copilot-PRD-Feature-Backlog"
       },
-      "image": "/projects/sla-sentinel.svg",
-      "imageLink": "https://github.com/boywithdragons/",
-      "imageAlt": "SLA Sentinel analytics screen with risk tickets and compliance trend"
+      "image": "/projects/enterprise-support-ai-copilot.svg",
+      "imageLink": "https://github.com/boywithdragons/Enterprise-Generative-AI-Copilot-PRD-Feature-Backlog",
+      "imageAlt": "Enterprise support AI copilot preview showing draft reply, approval controls, and audit trail"
     },
     {
-      "id": "portfolio-os",
+      "id": "fake-news-detection-ml",
       "number": "04",
-      "title": "Portfolio OS",
-      "tagline": "This site: a static Next.js portfolio with a client-side RAG guide and a few physics toys.",
-      "description": "Portfolio OS is the page you are reading. It combines Next.js 15 with a fully static export for GitHub Pages, Tailwind CSS v4 theming, Framer Motion layout choreography, a WebGL ripple-and-dissolve image component, and a client-side retrieval engine that answers only from a versioned JSON knowledge base.",
-      "role": "Design Â· Front-end Â· RAG",
-      "year": "2026",
+      "title": "Fake News Detection with ML",
+      "tagline": "A machine learning classifier that detects fake news articles using NLP feature extraction and supervised learning � built and evaluated end-to-end in Python.",
+      "description": "This project builds an end-to-end fake news detection pipeline in Python. It preprocesses article text, extracts TF-IDF features, compares multiple supervised classifiers, and evaluates results with standard classification metrics. The repo includes both a Jupyter notebook and a production-ready Python script.",
+      "role": "ML Engineering � NLP � Model Evaluation",
+      "year": "2024",
       "features": [
-        "Dual theme system: lavender glass by day, PowerShell console by night",
-        "Client-side TF-IDF RAG with an exact no-answer fallback and contact handoff",
-        "Canvas sparkle cursor, iridescent fluid hero, and infinite skill marquee",
-        "WebGL ripple and dissolve previews with context-safe cleanup"
+        "Text preprocessing pipeline: tokenisation, stopword removal, TF-IDF vectorisation",
+        "Multiple classifier comparison (Logistic Regression, Naive Bayes, Decision Tree)",
+        "End-to-end Jupyter notebook with model evaluation metrics and confusion matrix",
+        "Working production-ready Python script included alongside the notebook"
       ],
       "impact": [
         {
-          "value": "0 KB",
-          "label": "Server-side JS shipped"
+          "value": "NLP",
+          "label": "Text classification pipeline"
         },
         {
-          "value": "2 themes",
-          "label": "One component system"
+          "value": "ML",
+          "label": "Supervised learning models"
         },
         {
-          "value": "100%",
-          "label": "Static export"
+          "value": "End-to-end",
+          "label": "Notebook + production script"
         }
       ],
       "tech": [
-        "Next.js",
-        "TypeScript",
-        "Tailwind CSS",
-        "Framer Motion",
-        "RAG"
+        "Python",
+        "Scikit-learn",
+        "NLP",
+        "Pandas",
+        "Jupyter"
       ],
       "links": {
-        "live": "https://github.com/boywithdragons/Portfolio",
-        "source": "https://github.com/boywithdragons/Portfolio"
+        "live": "/projects/fake-news-detection-ml/",
+        "source": "https://github.com/boywithdragons/Fake-news-detection-with-Machine-learning"
       },
-      "image": "/projects/portfolio-os.svg",
-      "imageLink": "https://github.com/boywithdragons/Portfolio",
-      "imageAlt": "Portfolio OS preview with lavender glass cards and a PowerShell theme panel"
+      "image": "/projects/fake-news-detection-ml.svg",
+      "imageLink": "https://github.com/boywithdragons/Fake-news-detection-with-Machine-learning",
+      "imageAlt": "Fake news detection ML project preview showing NLP pipeline and model evaluation"
     }
   ],
   "entries": [
@@ -193,84 +197,90 @@
         "featured"
       ],
       "question": "What projects has Aditya built?",
-      "answer": "Aditya's featured projects are: (01) OpsPulse, a Power BI IT support command center for TAT, NSAT, MTTR, and SLA reporting; (02) TicketTriage AI, a grounded RAG copilot that suggests the next best support action with citations and a strict no-source fallback; (03) SLA Sentinel, a Python/Pandas early-warning system for SLA breaches and shift handovers; and (04) Portfolio OS, this Next.js 15 static portfolio with a client-side RAG guide.",
+      "answer": "Aditya's featured projects are: (01) Voice of Customer, an n8n workflow that turns raw customer feedback into RICE-scored, PII-redacted product decisions with human-in-the-loop PM approval; (02) RAG based ChatBot for Mutual Funds, a facts-only RAG assistant over 5 HDFC mutual fund schemes with citations and strict refusal behavior; (03) Enterprise Customer Support AI Copilot, a PRD-driven prototype with grounded draft replies, PII masking, human approval, and an append-only audit trail; and (04) Fake News Detection with ML, an end-to-end NLP classifier with TF-IDF and model evaluation.",
       "source": "projects.json"
     },
     {
-      "id": "projects-ops-pulse",
+      "id": "projects-voice-of-customer",
       "category": "projects",
-      "title": "OpsPulse",
+      "title": "Voice of Customer",
       "keywords": [
-        "opspulse",
-        "ops pulse",
-        "dashboard",
-        "power bi",
-        "tat",
-        "nsat",
-        "mttr",
-        "kpi dashboard",
-        "support dashboard"
+        "voice of customer",
+        "voc",
+        "n8n",
+        "feedback",
+        "rice",
+        "qdrant",
+        "airtable",
+        "slack",
+        "gemini",
+        "pii",
+        "product decisions"
       ],
-      "question": "Tell me about OpsPulse.",
-      "answer": "OpsPulse is a Power BI reporting system for IT operations. It consolidates SQL extracts and uses a governed DAX layer to report TAT, NSAT, MTTR, SLA compliance, and repeat incidents. Features include validated refresh, an SLA heatmap, root-cause drilldowns, and a one-page leadership summary. The stack is Power BI, DAX, SQL, and Excel. It surfaced the trend behind an 8-hour to 6-hour resolution-time improvement and supported a 40% reduction in repeat incidents.",
+      "question": "Tell me about Voice of Customer.",
+      "answer": "Voice of Customer is an n8n workflow that turns raw customer feedback into RICE-scored, PII-redacted product decisions with human-in-the-loop PM approval. It supports multi-channel intake (form or webhook), redacts PII/secrets before any LLM call, uses Qdrant for semantic deduplication, and applies ARR-weighted RICE scoring. Slack approval messages fire only when a score meets the threshold. Stack: n8n, Gemini, Qdrant, Airtable, Slack, Python.",
       "source": "projects.json"
     },
     {
-      "id": "projects-ticket-triage",
+      "id": "projects-rag-mutual-funds",
       "category": "projects",
-      "title": "TicketTriage AI",
+      "title": "RAG based ChatBot for Mutual Funds",
       "keywords": [
-        "tickettriage",
-        "ticket triage",
         "rag",
-        "copilot",
-        "ai project",
+        "mutual funds",
+        "mutual fund",
         "chatbot",
+        "hdfc",
+        "chromadb",
+        "groq",
+        "streamlit",
+        "sentence-transformers",
         "retrieval",
-        "citations",
-        "support ai"
+        "citations"
       ],
-      "question": "Tell me about TicketTriage AI.",
-      "answer": "TicketTriage AI is a retrieval-augmented support copilot. It searches a curated SOP and past-ticket library and summarizes the next best action with citations. The strict rule is no supporting source, no answer; low-confidence questions route to a human. It uses TF-IDF and keyword retrieval, confidence bands, severity routing, and a feedback loop for weak retrievals. Stack: Python, RAG, prompt engineering, SQL, and Next.js.",
+      "question": "Tell me about the RAG based ChatBot for Mutual Funds.",
+      "answer": "This is a retrieval-augmented Q&A assistant over HDFC Mutual Fund scheme pages. It covers 5 HDFC schemes with 133 curated chunks, blocks PII/advice/off-corpus questions before the LLM is called, and answers in at most 3 sentences with exactly one source link and a last-updated date. An evaluation harness with 72 core + adversarial questions achieved 100% citation validity and refusal correctness. Stack: Python, RAG, ChromaDB, Groq, Streamlit, Sentence-Transformers.",
       "source": "projects.json"
     },
     {
-      "id": "projects-sla-sentinel",
+      "id": "projects-enterprise-support-ai-copilot",
       "category": "projects",
-      "title": "SLA Sentinel",
+      "title": "Enterprise Customer Support AI Copilot",
       "keywords": [
-        "sla sentinel",
-        "sentinel",
-        "sla",
-        "breach",
-        "risk",
-        "compliance",
-        "handover",
-        "python",
+        "enterprise",
+        "support",
+        "copilot",
+        "prd",
+        "fastapi",
+        "react",
+        "sqlite",
+        "audit trail",
+        "human approval",
+        "pii",
+        "rice"
+      ],
+      "question": "Tell me about the Enterprise Customer Support AI Copilot.",
+      "answer": "Enterprise Customer Support AI Copilot is a portfolio-ready prototype for an enterprise AI copilot PRD. It masks PII before every LLM generation call, requires Approve/Edit/Reject human action before anything is sent, keeps an append-only SQLite audit log, and includes a Team Lead KPI dashboard. It also ships as a zero-dependency stdlib server and a GitHub Pages static demo. Stack: Python, FastAPI, React, SQLite, PRD, RICE.",
+      "source": "projects.json"
+    },
+    {
+      "id": "projects-fake-news-detection",
+      "category": "projects",
+      "title": "Fake News Detection with ML",
+      "keywords": [
+        "fake news",
+        "machine learning",
+        "ml",
+        "nlp",
+        "scikit-learn",
         "pandas",
-        "plotly"
+        "jupyter",
+        "tf-idf",
+        "classifier",
+        "text classification"
       ],
-      "question": "Tell me about SLA Sentinel.",
-      "answer": "SLA Sentinel is an early-warning analytics tool for SLA breaches. It calculates rolling compliance across queues, priority, and region; scores breach risk from ticket age, priority, and historical resolution time; and generates a shift-handover digest. It is built with Python, Pandas, Plotly, SQL, and Power BI, and supported 99.2% SLA compliance with an average resolution time below 4 hours.",
-      "source": "projects.json"
-    },
-    {
-      "id": "projects-portfolio",
-      "category": "projects",
-      "title": "Portfolio OS",
-      "keywords": [
-        "portfolio os",
-        "this site",
-        "this website",
-        "portfolio",
-        "nextjs",
-        "next.js",
-        "webgl",
-        "framer motion",
-        "tailwind"
-      ],
-      "question": "Tell me about this portfolio.",
-      "answer": "This portfolio is a Next.js 15 App Router project using React 19, Tailwind CSS v4, and Framer Motion, statically exported for GitHub Pages. It includes a light lavender theme and a PowerShell dark theme, a canvas sparkle cursor, an iridescent hero, an infinite skills marquee, an accordion projects list, and WebGL ripple/dissolve previews. The 'Ask me anything' bar is a client-side TF-IDF RAG that answers only from the JSON knowledge base.",
+      "question": "Tell me about the Fake News Detection project.",
+      "answer": "Fake News Detection with ML is an end-to-end Python project that classifies fake news articles using NLP. It includes text preprocessing (tokenisation, stopword removal, TF-IDF vectorisation), compares multiple classifiers (Logistic Regression, Naive Bayes, Decision Tree), and provides evaluation metrics and a confusion matrix in a Jupyter notebook, plus a production-ready Python script. Stack: Python, Scikit-learn, NLP, Pandas, Jupyter.",
       "source": "projects.json"
     }
   ]
