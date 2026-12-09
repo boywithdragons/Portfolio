@@ -97,12 +97,13 @@ export function PhoneRequestModal({ open, onClose, unlockedNumber }: PhoneReques
   };
 
   const handleClose = () => {
+    hasRedirectedRef.current = true;
     clearCountdown();
     if (copyTimerRef.current) {
       window.clearTimeout(copyTimerRef.current);
       copyTimerRef.current = null;
     }
-    hasRedirectedRef.current = true;
+    resetForm();
     onCloseRef.current();
   };
 
@@ -114,19 +115,25 @@ export function PhoneRequestModal({ open, onClose, unlockedNumber }: PhoneReques
 
     clearCountdown();
     mobileFlowStartedRef.current = false;
-    const mobile = window.innerWidth < 768;
-    setIsMobile(mobile);
+    setEmail("");
+    setCompany("");
+    setConnect("Yes");
+    setEmailError("");
+    setFormError("");
+    setPhoneCopied(false);
     setCountdown(3);
     hasRedirectedRef.current = false;
+
+    const mobile = window.innerWidth < 768;
+    setIsMobile(mobile);
 
     // If opened as already-unlocked, show success immediately (no form, no fetch).
     if (unlockedNumber) {
       const stored = safeGetLocalStorage(STORAGE_NUMBER) || unlockedNumber || DEFAULT_PHONE;
       setRevealedNumber(stored === DEFAULT_PHONE ? DISPLAY_PHONE : stored);
       setStatus("success");
-      setFormError("");
-      setEmailError("");
     } else {
+      setRevealedNumber(DISPLAY_PHONE);
       setStatus("idle");
     }
 
@@ -140,10 +147,13 @@ export function PhoneRequestModal({ open, onClose, unlockedNumber }: PhoneReques
         handleClose();
       }
     };
+    const onResize = () => setIsMobile(window.innerWidth < 768);
     window.addEventListener("keydown", onKey);
+    window.addEventListener("resize", onResize);
     return () => {
       window.clearTimeout(timer);
       window.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", onResize);
       document.body.style.overflow = previousOverflow;
       previousFocus.current?.focus?.();
     };
