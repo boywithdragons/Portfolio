@@ -1,6 +1,7 @@
 import { ContactSection } from "@/components/contact";
 import { ExperienceSection } from "@/components/experience";
 import { Hero } from "@/components/hero";
+import { ProductThinkingSection } from "@/components/product-thinking";
 import { ProjectsSection } from "@/components/projects";
 import { SiteFooter } from "@/components/site-footer";
 import { SkillsSection } from "@/components/skills";
@@ -10,8 +11,9 @@ export default function HomePage() {
     <>
       <main id="main">
         <Hero />
-        <SkillsSection />
         <ProjectsSection />
+        <ProductThinkingSection />
+        <SkillsSection />
         <ExperienceSection />
         <ContactSection />
       </main>

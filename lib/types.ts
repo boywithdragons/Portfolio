@@ -29,6 +29,8 @@ export interface Project {
   features: string[];
   impact: { value: string; label: string }[];
   tech: string[];
+  tags?: string[];
+  pmArtifact?: string;
   links: {
     live: string;
     source: string;

@@ -6,6 +6,63 @@
   },
   "categories": [
     {
+      "id": "product-pm",
+      "label": "Product & PM",
+      "blurb": "Product thinking, prioritisation, and Responsible AI delivery.",
+      "skills": [
+        {
+          "name": "PRD Writing",
+          "icon": "sparkles",
+          "level": "Advanced"
+        },
+        {
+          "name": "RICE Prioritisation",
+          "icon": "gauge",
+          "level": "Advanced"
+        },
+        {
+          "name": "Roadmap Planning",
+          "icon": "workflow",
+          "level": "Working"
+        },
+        {
+          "name": "User Story Mapping",
+          "icon": "tables",
+          "level": "Working"
+        },
+        {
+          "name": "Stakeholder Alignment",
+          "icon": "presentation",
+          "level": "Advanced"
+        },
+        {
+          "name": "OKR / KPI Design",
+          "icon": "trendingup",
+          "level": "Advanced"
+        },
+        {
+          "name": "A/B Testing",
+          "icon": "chart",
+          "level": "Working"
+        },
+        {
+          "name": "Go-to-Market",
+          "icon": "sparkles",
+          "level": "Learning"
+        },
+        {
+          "name": "Human-in-the-Loop Design",
+          "icon": "shieldcheck",
+          "level": "Advanced"
+        },
+        {
+          "name": "Responsible AI Design",
+          "icon": "brain",
+          "level": "Working"
+        }
+      ]
+    },
+    {
       "id": "languages",
       "label": "Languages & Web",
       "blurb": "The languages I reach for to clean, query, and ship.",
@@ -254,7 +311,7 @@
         "technical"
       ],
       "question": "What are Aditya's technical skills?",
-      "answer": "Aditya's toolkit spans six areas. Languages & web: Python, SQL, R, JavaScript, HTML5, C. Data & ML: Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn, Plotly. BI & reporting: Power BI, Tableau, DAX, Power Query, Excel, Google Sheets, KPI reporting. AI & automation: prompt engineering, generative AI, RAG, ChatGPT, Microsoft Copilot, Claude, report automation. Analytics ops: SLA compliance, asset lifecycle, data validation, ETL support, process improvement, data storytelling. Platforms & tools: Git, GitHub, VS Code, Jupyter, PowerShell, Windows Admin.",
+      "answer": "Aditya's toolkit spans seven areas. Product & PM: PRD writing, RICE prioritisation, roadmap planning, user story mapping, stakeholder alignment, OKR/KPI design, A/B testing, go-to-market, human-in-the-loop design, and Responsible AI design. Languages & web: Python, SQL, R, JavaScript, HTML5, C. Data & ML: Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn, Plotly. BI & reporting: Power BI, Tableau, DAX, Power Query, Excel, Google Sheets, KPI reporting. AI & automation: prompt engineering, generative AI, RAG, ChatGPT, Microsoft Copilot, Claude, report automation. Analytics ops: SLA compliance, asset lifecycle, data validation, ETL support, process improvement, data storytelling. Platforms & tools: Git, GitHub, VS Code, Jupyter, PowerShell, Windows Admin.",
       "source": "skills.json"
     },
     {
@@ -322,7 +379,7 @@
         "claude"
       ],
       "question": "What AI skills does Aditya have?",
-      "answer": "Aditya applies advanced prompt engineering and generative AI to translate business questions and internal policies into analysis. He has built a fully client-side RAG assistant (the search bar on this page) that retrieves answers only from a curated knowledge base. He also uses report automation, ChatGPT, Claude, and Microsoft Copilot, and is comfortable designing grounded AI workflows that cite their source rather than inventing answers.",
+      "answer": "Aditya applies advanced prompt engineering and generative AI to translate business questions and internal policies into analysis. He has built a fully client-side RAG assistant (the search bar on this page) that retrieves answers only from a curated knowledge base, and has shipped LLM workflows with human-in-the-loop gates, refusal guardrails, and evaluation suites. He also uses report automation, ChatGPT, Claude, and Microsoft Copilot, and is comfortable designing grounded AI workflows that cite their source rather than inventing answers.",
       "source": "skills.json"
     },
     {

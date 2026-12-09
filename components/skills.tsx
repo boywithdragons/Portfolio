@@ -100,6 +100,7 @@ const ICONS: Record<string, IconComponent> = {
 };
 
 const CATEGORY_COLOR: Record<string, string> = {
+  "product-pm": "#10b981",
   languages: "var(--accent)",
   data: "var(--accent-3)",
   bi: "var(--gold)",
@@ -109,6 +110,7 @@ const CATEGORY_COLOR: Record<string, string> = {
 };
 
 const CATEGORY_SHORT: Record<string, string> = {
+  "product-pm": "PM",
   languages: "LANG",
   data: "DATA",
   bi: "BI",

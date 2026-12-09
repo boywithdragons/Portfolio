@@ -23,8 +23,7 @@ export function SiteFooter() {
               <span className="text-sm font-bold tracking-tight text-ink">{siteConfig.name}</span>
             </a>
             <p className="mt-3 max-w-xs text-[12px] leading-relaxed text-muted">
-              AI engineer in Hyderabad. I turn operational data into decisions and build grounded
-              AI that knows when to say &ldquo;I don&apos;t know.&rdquo;
+              AI Product Manager in Hyderabad. I design grounded AI products, from the PRD to the eval suite, and build the prototype to prove the spec works.
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-2">
               <a

@@ -48,7 +48,7 @@ export function Hero() {
             </div>
             <span className="absolute right-1 bottom-2 flex h-6 w-6 items-center justify-center rounded-full border-2 border-canvas bg-emerald-500 sm:h-7 sm:w-7 powershell:rounded-[2px] powershell:border-[#012456]">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-40 powershell:rounded-[2px]" />
-              <span className="sr-only">Available for opportunities</span>
+              <span className="sr-only">Open to AI PM, GenAI PM, Responsible AI, and AI Platform roles</span>
             </span>
             <span className="absolute -top-1 -left-6 hidden rotate-[-8deg] rounded-full border border-line bg-surface-strong px-2.5 py-1 font-mono text-[9px] font-semibold tracking-[0.14em] text-accent shadow-sm backdrop-blur-md sm:block powershell:rounded-[2px]">
               RAG
@@ -92,7 +92,7 @@ export function Hero() {
           </p>
           <span aria-hidden className="hidden h-1 w-1 rounded-full bg-muted/60 sm:block" />
           <p className="font-mono text-[10px] tracking-[0.18em] text-muted uppercase sm:text-[11px]">
-            Data × AI × Operations
+            LLM Workflows · Human-in-the-Loop · Responsible AI
           </p>
         </motion.div>
 
@@ -122,7 +122,7 @@ export function Hero() {
             4+ years experience
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface/70 px-3 py-1.5 text-[11px] font-medium text-ink-soft backdrop-blur-md powershell:rounded-[2px]">
-            Open to remote &amp; relocation
+            Open to AI PM · GenAI PM · Responsible AI · AI Platform
           </span>
         </motion.div>
 

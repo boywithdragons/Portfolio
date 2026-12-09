@@ -10,7 +10,7 @@
       "number": "01",
       "title": "Voice of Customer",
       "tagline": "An n8n workflow that turns raw customer feedback into RICE-scored, PII-redacted product decisions with human-in-the-loop PM approval.",
-      "description": "Voice of Customer is an n8n automation that ingests feedback from multiple channels, redacts PII and secrets before any LLM call, deduplicates similar feedback semantically in Qdrant, and scores issues with an ARR-weighted RICE model. Only high-priority items trigger a Slack approval message so a PM can act with context instead of noise.",
+      "description": "PMs drown in raw customer feedback with no structured way to triage, deduplicate, or prioritise, so high-signal issues get buried. I designed the RICE scoring model and built the n8n automation end to end. PII and secrets are redacted before any LLM call; semantic deduplication in Qdrant stops feedback inflation; only issues that cross a RICE threshold fire a Slack approval message, so a PM acts on context, not volume. A human-in-the-loop PM gate is kept throughout.",
       "role": "Workflow Design � LLM Integration � PM Tooling",
       "year": "2025",
       "features": [
@@ -47,14 +47,21 @@
       },
       "image": "/projects/voice-of-customer.svg",
       "imageLink": "https://github.com/boywithdragons/Voice-of-Customers",
-      "imageAlt": "Voice of Customer workflow preview showing feedback intake, RICE scoring, and Slack approval"
+      "imageAlt": "Voice of Customer workflow preview showing feedback intake, RICE scoring, and Slack approval",
+      "tags": [
+        "Responsible AI",
+        "Human-in-the-Loop",
+        "RICE Prioritisation",
+        "LLM Governance"
+      ],
+      "pmArtifact": "RICE scoring model · Slack approval workflow"
     },
     {
       "id": "rag-mutual-funds-chatbot",
       "number": "02",
       "title": "RAG based ChatBot for Mutual Funds",
-      "tagline": "A retrieval-augmented Q&A assistant over HDFC Mutual Fund scheme pages � answers factual questions, cites one source per answer, and refuses to advise, predict, or compare.",
-      "description": "This RAG assistant answers factual questions over 5 HDFC Mutual Fund schemes using a curated corpus of 133 chunks. It applies input guardrails before the LLM is called, returns concise grounded answers with exactly one source link and a freshness date, and refuses advice, predictions, or out-of-corpus requests.",
+      "tagline": "A retrieval-augmented Q&A assistant over HDFC Mutual Fund scheme pages — answers factual questions, cites one source, and refuses to advise, predict, or compare.",
+      "description": "Users of financial products need fast, factual answers about fund schemes without receiving unlicensed investment advice, which makes refusal a Responsible AI constraint by design. I built the retrieval pipeline, wrote the refusal guardrails, and designed the 72-question evaluation suite. The assistant answers in 3 sentences or fewer, cites one source, and refuses to advise, predict, or compare. Result: 72 of 72 evaluation questions passed.",
       "role": "RAG Architecture � Retrieval Design � Evaluation",
       "year": "2025",
       "features": [
@@ -91,14 +98,21 @@
       },
       "image": "/projects/rag-mutual-funds-chatbot.svg",
       "imageLink": "https://github.com/boywithdragons/RAG-based-chat-BOT-for-Mutal-Funds",
-      "imageAlt": "RAG mutual funds chatbot preview showing a grounded answer with a cited source"
+      "imageAlt": "RAG mutual funds chatbot preview showing a grounded answer with a cited source",
+      "tags": [
+        "Responsible AI",
+        "Eval: 72/72 Passed",
+        "Hallucination Prevention",
+        "Refusal Guardrails"
+      ],
+      "pmArtifact": "72-question evaluation suite · Refusal guardrail spec"
     },
     {
       "id": "enterprise-support-ai-copilot",
       "number": "03",
       "title": "Enterprise Customer Support AI Copilot",
-      "tagline": "A portfolio-ready prototype for an enterprise AI copilot PRD � grounded draft replies, mandatory human approval, PII redaction before LLM, append-only audit trail, and a Team Lead dashboard.",
-      "description": "This prototype turns an enterprise support copilot PRD into a working demo. It masks PII before generation, drafts grounded replies for agent review, requires an explicit Approve/Edit/Reject human action before anything is sent, and records every step in an append-only audit log with a Team Lead KPI dashboard.",
+      "tagline": "A PRD-driven enterprise support copilot prototype — grounded draft replies, mandatory human approval, PII redaction before LLM, and an append-only audit trail.",
+      "description": "Support teams lose hours to repetitive drafting, with inconsistent replies and no audit trail, which is a liability in regulated environments. I wrote the PRD first, then built the prototype to prove the spec. A mandatory human approval gate fires before any AI-drafted reply is sent; PII is masked before the LLM sees the prompt; every decision is written to an append-only audit trail. Includes a RICE-scored feature backlog and a Team Lead oversight dashboard.",
       "role": "Product Design � AI Prototype � PRD + Feature Backlog",
       "year": "2026",
       "features": [
@@ -135,14 +149,22 @@
       },
       "image": "/projects/enterprise-support-ai-copilot.svg",
       "imageLink": "https://github.com/boywithdragons/Enterprise-Generative-AI-Copilot-PRD-Feature-Backlog",
-      "imageAlt": "Enterprise support AI copilot preview showing draft reply, approval controls, and audit trail"
+      "imageAlt": "Enterprise support AI copilot preview showing draft reply, approval controls, and audit trail",
+      "tags": [
+        "PRD-Driven",
+        "Human Approval Gate",
+        "PII Redacted",
+        "Audit Trail",
+        "RICE Prioritised"
+      ],
+      "pmArtifact": "PRD v1.0 · RICE-scored backlog · Team Lead dashboard"
     },
     {
       "id": "fake-news-detection-ml",
       "number": "04",
       "title": "Fake News Detection with ML",
-      "tagline": "A machine learning classifier that detects fake news articles using NLP feature extraction and supervised learning � built and evaluated end-to-end in Python.",
-      "description": "This project builds an end-to-end fake news detection pipeline in Python. It preprocesses article text, extracts TF-IDF features, compares multiple supervised classifiers, and evaluates results with standard classification metrics. The repo includes both a Jupyter notebook and a production-ready Python script.",
+      "tagline": "A machine learning classifier that detects fake news articles using NLP feature extraction and supervised learning — built and evaluated end to end in Python.",
+      "description": "Misinformation at scale needs automated detection, but the harder question is where classifiers fail. I built an end-to-end pipeline from raw data to a production-ready inference script, with TF-IDF features and a multi-model comparison (Logistic Regression, Naive Bayes, Decision Tree), shipped as both a Jupyter notebook and a standalone Python script. Next step: a bias and error-pattern analysis to understand failure modes before any deployment.",
       "role": "ML Engineering � NLP � Model Evaluation",
       "year": "2024",
       "features": [
@@ -178,7 +200,12 @@
       },
       "image": "/projects/fake-news-detection-ml.svg",
       "imageLink": "https://github.com/boywithdragons/Fake-news-detection-with-Machine-learning",
-      "imageAlt": "Fake news detection ML project preview showing NLP pipeline and model evaluation"
+      "imageAlt": "Fake news detection ML project preview showing NLP pipeline and model evaluation",
+      "tags": [
+        "NLP Pipeline",
+        "Multi-Model Eval",
+        "Responsible AI (planned audit)"
+      ]
     }
   ],
   "entries": [
@@ -197,7 +224,7 @@
         "featured"
       ],
       "question": "What projects has Aditya built?",
-      "answer": "Aditya's featured projects are: (01) Voice of Customer, an n8n workflow that turns raw customer feedback into RICE-scored, PII-redacted product decisions with human-in-the-loop PM approval; (02) RAG based ChatBot for Mutual Funds, a facts-only RAG assistant over 5 HDFC mutual fund schemes with citations and strict refusal behavior; (03) Enterprise Customer Support AI Copilot, a PRD-driven prototype with grounded draft replies, PII masking, human approval, and an append-only audit trail; and (04) Fake News Detection with ML, an end-to-end NLP classifier with TF-IDF and model evaluation.",
+      "answer": "Aditya's featured projects are: (01) Voice of Customer, an n8n workflow that turns raw customer feedback into RICE-scored, PII-redacted product decisions with a human-in-the-loop PM approval gate; (02) RAG based ChatBot for Mutual Funds, a facts-only RAG assistant over 5 HDFC mutual fund schemes with citations, refusal guardrails, and a 72/72 evaluation result; (03) Enterprise Customer Support AI Copilot, a PRD-driven prototype with grounded draft replies, PII masking, human approval, and an append-only audit trail; and (04) Fake News Detection with ML, an end-to-end NLP classifier with TF-IDF and multi-model evaluation.",
       "source": "projects.json"
     },
     {
@@ -218,7 +245,7 @@
         "product decisions"
       ],
       "question": "Tell me about Voice of Customer.",
-      "answer": "Voice of Customer is an n8n workflow that turns raw customer feedback into RICE-scored, PII-redacted product decisions with human-in-the-loop PM approval. It supports multi-channel intake (form or webhook), redacts PII/secrets before any LLM call, uses Qdrant for semantic deduplication, and applies ARR-weighted RICE scoring. Slack approval messages fire only when a score meets the threshold. Stack: n8n, Gemini, Qdrant, Airtable, Slack, Python.",
+      "answer": "Voice of Customer is an n8n workflow that turns raw customer feedback into RICE-scored, PII-redacted product decisions with human-in-the-loop PM approval. It supports multi-channel intake (form or webhook), redacts PII/secrets before any LLM call, uses Qdrant for semantic deduplication, and applies RICE scoring. Slack approval messages fire only when a score meets the threshold, so a PM acts on context instead of noise. Stack: n8n, Gemini, Qdrant, Airtable, Slack, Python.",
       "source": "projects.json"
     },
     {
@@ -239,7 +266,7 @@
         "citations"
       ],
       "question": "Tell me about the RAG based ChatBot for Mutual Funds.",
-      "answer": "This is a retrieval-augmented Q&A assistant over HDFC Mutual Fund scheme pages. It covers 5 HDFC schemes with 133 curated chunks, blocks PII/advice/off-corpus questions before the LLM is called, and answers in at most 3 sentences with exactly one source link and a last-updated date. An evaluation harness with 72 core + adversarial questions achieved 100% citation validity and refusal correctness. Stack: Python, RAG, ChromaDB, Groq, Streamlit, Sentence-Transformers.",
+      "answer": "This is a retrieval-augmented Q&A assistant over HDFC Mutual Fund scheme pages. It covers 5 HDFC schemes with 133 curated chunks, blocks PII/advice/off-corpus questions before the LLM is called, and answers in at most 3 sentences with exactly one source link and a last-updated date. A 72-question evaluation suite passed 72/72 with 100% citation validity and refusal correctness. Stack: Python, RAG, ChromaDB, Groq, Streamlit, Sentence-Transformers.",
       "source": "projects.json"
     },
     {
@@ -260,7 +287,7 @@
         "rice"
       ],
       "question": "Tell me about the Enterprise Customer Support AI Copilot.",
-      "answer": "Enterprise Customer Support AI Copilot is a portfolio-ready prototype for an enterprise AI copilot PRD. It masks PII before every LLM generation call, requires Approve/Edit/Reject human action before anything is sent, keeps an append-only SQLite audit log, and includes a Team Lead KPI dashboard. It also ships as a zero-dependency stdlib server and a GitHub Pages static demo. Stack: Python, FastAPI, React, SQLite, PRD, RICE.",
+      "answer": "Enterprise Customer Support AI Copilot is a PRD-driven prototype for an enterprise support copilot. It masks PII before every LLM generation call, requires Approve/Edit/Reject human action before anything is sent, keeps an append-only SQLite audit log, and includes a Team Lead KPI dashboard. It also includes a RICE-scored feature backlog and ships as a zero-dependency stdlib server plus a GitHub Pages static demo. Stack: Python, FastAPI, React, SQLite, PRD, RICE.",
       "source": "projects.json"
     },
     {

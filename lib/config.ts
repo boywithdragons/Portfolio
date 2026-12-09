@@ -6,10 +6,10 @@
 export const siteConfig = {
   name: "Aditya Kumar",
   firstName: "Aditya",
-  role: "AI Engineer",
+  role: "AI Product Manager & Builder",
   greeting: "Hey, I'm Aditya",
   intro:
-    "I turn operational data into decisions — and build grounded AI that helps teams move faster without guessing.",
+    "I design and build AI products grounded in real operational problems, from RAG pipelines and LLM workflows to PRDs and human-in-the-loop systems. AI PM by orientation, engineer by practice.",
   location: "Hyderabad, Telangana, India",
   timezone: "IST · UTC+5:30",
   email: "adi.mech.32@gmail.com",

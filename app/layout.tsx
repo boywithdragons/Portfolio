@@ -8,38 +8,47 @@ import { ScrollProgress } from "@/components/scroll-progress";
 import { SiteHeader } from "@/components/site-header";
 import { ThemeProvider } from "@/components/theme-provider";
 
-const themeScript = `(function(){try{var t=localStorage.getItem("aditya-theme");if(t==="powershell"){document.documentElement.dataset.theme="powershell";document.documentElement.style.colorScheme="dark";}}catch(e){}})();`;
+const themeScript = `(function(){try{const t=localStorage.getItem("aditya-theme");if(t==="powershell"){document.documentElement.dataset.theme="powershell";document.documentElement.style.colorScheme="dark";}}catch{}})();`;
 
 export const metadata: Metadata = {
   title: {
-    default: "Aditya Kumar — AI Engineer",
-    template: "%s · Aditya Kumar",
+    default: "Aditya Kumar — AI Product Manager & GenAI Builder",
+    template: "%s | Aditya Kumar",
   },
   description:
-    "Portfolio of Aditya Kumar, an AI-focused data and operations engineer in Hyderabad. Projects in RAG, Power BI, Python, SQL, and reporting automation.",
+    "AI Product Manager and GenAI builder based in Hyderabad. I design and ship LLM-powered products: RAG systems, human-in-the-loop workflows, and PRD-driven AI prototypes. Open to AI PM, GenAI PM, and Responsible AI roles.",
   keywords: [
     "Aditya Kumar",
-    "AI Engineer",
-    "Data Analyst",
+    "AI Product Manager",
+    "GenAI PM",
+    "LLM product",
+    "RAG",
+    "Responsible AI",
+    "Human-in-the-Loop",
+    "AI Platform",
+    "AI governance",
+    "Enterprise AI",
+    "Prompt Engineering",
     "Power BI",
     "Python",
     "SQL",
-    "RAG",
     "Hyderabad",
+    "AI Engineer",
   ],
   authors: [{ name: "Aditya Kumar" }],
   creator: "Aditya Kumar",
   openGraph: {
     type: "website",
-    title: "Aditya Kumar — AI Engineer",
+    title: "Aditya Kumar — AI Product Manager & GenAI Builder",
     description:
-      "AI-focused data and operations engineer. Client-side RAG assistant, Power BI dashboards, Python analytics, and reporting automation.",
+      "AI Product Manager and GenAI builder based in Hyderabad. I design and ship LLM-powered products: RAG systems, human-in-the-loop workflows, and PRD-driven AI prototypes. Open to AI PM, GenAI PM, and Responsible AI roles.",
     siteName: "Aditya Kumar",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Aditya Kumar — AI Engineer",
-    description: "AI-focused data and operations engineer based in Hyderabad.",
+    title: "Aditya Kumar — AI Product Manager & GenAI Builder",
+    description:
+      "AI Product Manager and GenAI builder based in Hyderabad. I design and ship LLM-powered products: RAG systems, human-in-the-loop workflows, and PRD-driven AI prototypes. Open to AI PM, GenAI PM, and Responsible AI roles.",
   },
 };
 

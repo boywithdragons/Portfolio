@@ -6,10 +6,10 @@ import { asset, siteConfig } from "@/lib/config";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 const navItems = [
-  { label: "Projects", href: "#projects" },
-  { label: "Skills", href: "#skills" },
-  { label: "Experience", href: "#experience" },
-  { label: "Contact", href: "#contact" },
+  { label: "Projects", href: "#projects", ariaLabel: "View Aditya's AI projects" },
+  { label: "Skills", href: "#skills", ariaLabel: "View Aditya's technical and product skills" },
+  { label: "Experience", href: "#experience", ariaLabel: "View Aditya's work experience" },
+  { label: "Contact", href: "#contact", ariaLabel: "Contact Aditya Kumar" },
 ];
 
 export function SiteHeader() {
@@ -66,6 +66,7 @@ export function SiteHeader() {
               <a
                 key={item.href}
                 href={item.href}
+                aria-label={item.ariaLabel}
                 className="group relative rounded-full px-3.5 py-2 text-[12px] font-medium text-muted transition-colors hover:text-ink powershell:rounded-[2px]"
               >
                 <span className="mr-1.5 font-mono text-[9px] text-accent/70">0{index + 1}</span>
@@ -98,6 +99,7 @@ export function SiteHeader() {
               <a
                 key={item.href}
                 href={item.href}
+                aria-label={item.ariaLabel}
                 onClick={() => setMenuOpen(false)}
                 className="flex items-center justify-between rounded-2xl px-4 py-3 text-sm font-medium text-ink transition-colors hover:bg-accent/10 powershell:rounded-[2px]"
               >

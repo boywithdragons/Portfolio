@@ -49,14 +49,16 @@
         "introduction",
         "bio",
         "summary",
-        "engineer",
-        "ai engineer",
+        "ai product manager",
+        "genai",
+        "product manager",
+        "builder",
         "background",
         "professional",
         "yourself"
       ],
       "question": "Who is Aditya?",
-      "answer": "Aditya Kumar is an AI-focused data and operations engineer based in Hyderabad, Telangana, India. He has 4+ years of experience across IT support, operational reporting, KPI tracking, and data-driven process improvement, with hands-on skills in Python, SQL, Excel, Power BI, and dashboard development. He translates business questions into actionable analysis, builds reporting that people actually use, and applies prompt engineering and generative AI to speed up decisions.",
+      "answer": "Aditya Kumar is an AI Product Manager and GenAI builder based in Hyderabad, Telangana, India. He has 4+ years of experience across IT operations, analytics, and support, with hands-on skills in Python, SQL, Power BI, and LLM workflows. He designs and builds AI products grounded in real operational problems, from RAG pipelines and human-in-the-loop systems to PRDs and evaluation suites.",
       "source": "profile.json"
     },
     {
@@ -119,7 +121,7 @@
         "opportunities"
       ],
       "question": "Is Aditya available for new opportunities?",
-      "answer": "Yes. Aditya is open to relocation, remote roles, and flexible start dates. He is interested in AI engineering, data analytics, business intelligence, and operations analytics roles where automation, reporting, and decision support matter.",
+      "answer": "Yes. Aditya is open to AI Product Manager, GenAI PM, Responsible AI, and AI Platform roles. He is also open to AI engineering, data analytics, and business intelligence roles. Remote, Bengaluru (HSR Layout), or Hyderabad. Flexible start dates.",
       "source": "profile.json"
     },
     {
@@ -219,7 +221,7 @@
         "storytelling"
       ],
       "question": "What is Aditya's working style?",
-      "answer": "Aditya's strengths are analytical thinking, data storytelling, process improvement, cross-functional support, and fast learning — a practical jack-of-all-trades. He likes starting with the business question, validating the data, and then shipping reporting or automation that removes recurring manual work. He documents what he builds so the next person can own it.",
+      "answer": "Aditya's strengths are product thinking, analytical problem-solving, data storytelling, process improvement, cross-functional alignment, and fast learning. He likes starting with the business problem, defining constraints (including Responsible AI constraints), and then shipping a prototype or workflow that proves the spec works. He documents what he builds so the next person can own it.",
       "source": "profile.json"
     }
   ]

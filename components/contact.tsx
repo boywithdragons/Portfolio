@@ -193,9 +193,8 @@ export function ContactSection() {
                 <br />
                 deserve a <span className="gradient-text">human.</span>
               </h3>
-              <p className="mt-3 max-w-sm text-[13px] leading-relaxed text-muted">
-                Open to AI engineering, data analytics, business intelligence, and operations
-                analytics roles. Remote, hybrid, or relocation — flexible start dates.
+                            <p className="mt-3 max-w-sm text-[13px] leading-relaxed text-muted">
+                Open to AI Product Manager, GenAI PM, and AI Platform roles. Remote, Bengaluru (HSR Layout), or Hyderabad. Flexible start dates.
               </p>
 
               <div className="mt-6 grid gap-2">

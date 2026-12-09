@@ -96,6 +96,30 @@ export function ProjectsSection() {
                           {project.tagline}
                         </p>
 
+                        {project.tags?.length ? (
+                          <div className="mt-3 flex flex-wrap gap-1.5">
+                            {project.tags.map((tag) => (
+                              <span
+                                key={tag}
+                                className="inline-flex items-center rounded-full border px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wide"
+                                style={{
+                                  color: "var(--accent)",
+                                  borderColor: "color-mix(in srgb, var(--accent) 25%, transparent)",
+                                  backgroundColor: "color-mix(in srgb, var(--accent) 12%, transparent)",
+                                }}
+                              >
+                                {tag}
+                              </span>
+                            ))}
+                          </div>
+                        ) : null}
+                        {project.pmArtifact ? (
+                          <p className="mt-2 text-[11px] text-muted">
+                            <strong className="font-semibold text-ink-soft">PM Artifact:</strong> {project.pmArtifact}
+                          </p>
+                        ) : null}
+                        {/* TODO: add public link to PRD for Enterprise Customer Support AI Copilot (pmArtifact). */}
+
                         <div className="mt-3 flex flex-wrap gap-1.5">
                           {project.tech.map((tech, techIndex) => (
                             <span
