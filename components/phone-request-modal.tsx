@@ -46,7 +46,10 @@ export function PhoneRequestModal({ open, onClose, unlockedNumber }: PhoneReques
   const [formError, setFormError] = useState("");
   const [phoneCopied, setPhoneCopied] = useState(false);
   const [revealedNumber, setRevealedNumber] = useState(DISPLAY_PHONE);
-  const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState(() => {
+    if (typeof window === "undefined") return false;
+    return window.innerWidth < 768;
+  });
   const [countdown, setCountdown] = useState(3);
   const closeRef = useRef<HTMLButtonElement | null>(null);
   const previousFocus = useRef<HTMLElement | null>(null);
@@ -94,7 +97,12 @@ export function PhoneRequestModal({ open, onClose, unlockedNumber }: PhoneReques
   };
 
   const handleClose = () => {
-    resetForm();
+    clearCountdown();
+    if (copyTimerRef.current) {
+      window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = null;
+    }
+    hasRedirectedRef.current = true;
     onCloseRef.current();
   };
 
@@ -132,13 +140,10 @@ export function PhoneRequestModal({ open, onClose, unlockedNumber }: PhoneReques
         handleClose();
       }
     };
-    const onResize = () => setIsMobile(window.innerWidth < 768);
     window.addEventListener("keydown", onKey);
-    window.addEventListener("resize", onResize);
     return () => {
       window.clearTimeout(timer);
       window.removeEventListener("keydown", onKey);
-      window.removeEventListener("resize", onResize);
       document.body.style.overflow = previousOverflow;
       previousFocus.current?.focus?.();
     };
@@ -154,7 +159,7 @@ export function PhoneRequestModal({ open, onClose, unlockedNumber }: PhoneReques
 
     // Auto-copy on mobile (best effort).
     try {
-      void navigator.clipboard.writeText(DEFAULT_PHONE).catch(() => {});
+      navigator.clipboard.writeText(DEFAULT_PHONE).catch(() => {});
     } catch {
       // ignore
     }
@@ -245,6 +250,8 @@ export function PhoneRequestModal({ open, onClose, unlockedNumber }: PhoneReques
       setRevealedNumber(DISPLAY_PHONE);
       setPhoneCopied(false);
       setCountdown(3);
+      clearCountdown();
+      mobileFlowStartedRef.current = false;
       setStatus("success");
     } catch {
       setStatus("error");
@@ -330,26 +337,26 @@ export function PhoneRequestModal({ open, onClose, unlockedNumber }: PhoneReques
                   className="mt-6 grid gap-3"
                 >
                   <p className="text-[13px] leading-relaxed text-emerald-700 powershell:text-emerald-300">
-                    {isMobile ? "? Request sent!" : "? Request sent! Aditya will be in touch."}
+                    {isMobile ? "✅ Request sent!" : "✅ Request sent! Aditya will be in touch."}
                   </p>
 
                   {isMobile ? (
                     <>
                       <div className="rounded-2xl border border-line bg-surface-strong px-4 py-5 text-center powershell:rounded-[2px]">
-                        <p className="text-[11px] font-mono tracking-[0.14em] text-muted uppercase">Phone number</p>
+                        <p className="font-mono text-[11px] tracking-[0.14em] text-muted uppercase">Phone number</p>
                         <a
                           href="tel:+917549237007"
                           className="mt-3 inline-flex items-center justify-center gap-2 text-2xl font-bold text-ink transition-colors hover:text-accent"
                         >
-                          <span aria-hidden>??</span>
+                          <span aria-hidden>📞</span>
                           <span>{displayNumber}</span>
                         </a>
                         <p className="mt-4 font-mono text-sm text-muted">
-                          Redirecting to your dialler in {countdown}...
+                          Redirecting to your dialler in {countdown}…
                         </p>
                         <p className="mt-2 text-[11px] text-muted">Number copied to clipboard.</p>
                       </div>
-                      <p className="font-mono text-[10px] leading-relaxed tracking-[0.04em] text-muted">
+                      <p className="font-mono text-[9px] leading-relaxed tracking-wide text-muted">
                         This number is shared only with you. Please keep it private.
                       </p>
                     </>
