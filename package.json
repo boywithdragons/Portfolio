@@ -9,7 +9,10 @@
     "start": "npx serve@latest out",
     "lint": "next lint",
     "test:rag": "tsx scripts/test-rag.ts",
-    "make:resume": "tsx scripts/make-resume.ts"
+    "make:resume": "tsx scripts/make-resume.ts",
+    "test:export": "node scripts/check-export.cjs",
+    "preview:pages": "node scripts/preview-static.cjs",
+    "make:og": "node scripts/make-og.cjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.2.6",

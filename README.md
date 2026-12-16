@@ -29,9 +29,10 @@ host.
 ```bash
 npm install
 npm run dev          # http://localhost:3000
-npm run test:rag     # 32-query retrieval regression suite
+npm run test:rag     # 37-query retrieval regression suite
 npm run build        # static export to ./out
-npm start            # preview the exported site
+npm run preview:pages # preview at http://127.0.0.1:4173/Portfolio/
+npm run test:export  # HTTP/static-export checks (build with /Portfolio first)
 ```
 
 ## Where to edit things
@@ -62,7 +63,7 @@ socials: {
   github: "https://github.com/boywithdragons/",
   linkedin: "https://www.linkedin.com/in/boywithdragons/",
 },
-whatsapp: "https://wa.me/boywithdragons",
+whatsapp: "https://wa.me/917549237007",
 ```
 
 `data/knowledge-base/projects.json` uses `https://github.com/boywithdragons/<project>` links for
@@ -207,3 +208,7 @@ function doPost(e) {
    - `NEXT_PUBLIC_PHONE_FORM_ENDPOINT=<your web app url>`
 
 **Security note:** The Google Sheet link and the Apps Script endpoint are NOT hardcoded in client-facing source. The endpoint is injected at build time via a GitHub Secret / local env var. Keep the sheet private (only you have access).
+
+## AI product portfolio update
+
+See [the phased implementation and validation report](docs/portfolio-repositioning.md) for deployment findings, outstanding facts, and remaining manual checks. Regenerate the social image with npm run make:og.
