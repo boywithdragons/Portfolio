@@ -220,7 +220,7 @@ export function ProjectsSection() {
                                   rel="noopener noreferrer"
                                   className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2.5 text-xs font-semibold text-accent-ink transition-all hover:brightness-110 hover:shadow-[0_12px_30px_-12px_var(--glow)] powershell:rounded-[2px]"
                                 >
-                                  Live Showcase
+                                  {project.links.live.startsWith("/") ? "Live Showcase" : "Live Case Study"}
                                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
                                 </a>
                                 <a
@@ -233,6 +233,42 @@ export function ProjectsSection() {
                                   Source Code
                                 </a>
                               </div>
+
+                              {project.subProjects?.length ? (
+                                <div className="mt-4 rounded-2xl border border-line bg-surface/60 p-3 powershell:rounded-[2px]">
+                                  <p className="mb-2 font-mono text-[9px] tracking-[0.16em] text-accent uppercase">
+                                    Inside this case study · 2 live builds
+                                  </p>
+                                  <div className="grid gap-2">
+                                    {project.subProjects.map((sub) => (
+                                      <div key={sub.name} className="flex flex-col gap-1.5 rounded-xl border border-line bg-surface-solid/70 px-3 py-2.5 sm:flex-row sm:items-center sm:justify-between powershell:rounded-[2px]">
+                                        <span className="text-[12px] font-medium text-ink-soft">{sub.name}</span>
+                                        <div className="flex flex-wrap items-center gap-2">
+                                          <a
+                                            href={sub.live}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="inline-flex items-center gap-1 text-[11px] font-semibold text-accent hover:underline"
+                                          >
+                                            Live
+                                            <ArrowUpRight className="h-3 w-3" aria-hidden />
+                                          </a>
+                                          <span aria-hidden className="text-muted/50">·</span>
+                                          <a
+                                            href={sub.source}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="inline-flex items-center gap-1 text-[11px] font-semibold text-ink-soft hover:text-accent"
+                                          >
+                                            <Github className="h-3 w-3" aria-hidden />
+                                            GitHub
+                                          </a>
+                                        </div>
+                                      </div>
+                                    ))}
+                                  </div>
+                                </div>
+                              ) : null}
                             </div>
 
                             <div className="min-w-0">

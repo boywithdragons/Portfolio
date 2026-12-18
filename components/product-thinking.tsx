@@ -5,16 +5,16 @@ import { SectionHeading } from "@/components/section-heading";
 
 const principles = [
   {
-    title: "PII out before the LLM sees it",
-    summary: "Data governance as a first-class product requirement.",
+    title: "Use AI where it fits, rules where trust matters",
+    summary: "Product judgment is choosing the right tool for the job.",
     detail:
-      "In the Voice of Customer pipeline and the Enterprise AI Copilot, I strip personal data and secrets from every prompt before it reaches the model. It is a product decision that determines what you can collect, log, and audit.",
+      "In the Urban Company case study, I used Gemini to synthesize messy, unstructured Voice-of-Customer feedback in the discovery pipeline, but kept the 90-day Home Care Planner rule-based so the MVP stayed explainable, fast, and cheap. AI for ambiguity, rules for clarity.",
   },
   {
     title: "Human approval gates for consequential outputs",
     summary: "AI suggests, humans decide.",
     detail:
-      "Any output that affects a real user or decision passes a human approval step first. That choice sets your liability surface, your user trust curve, and your ability to correct the model.",
+      "Any output that affects a real user or decision passes a human approval step first. In the Enterprise AI Copilot, no draft is sent without an explicit Approve/Edit/Reject action. That choice sets your liability surface, your user trust curve, and your ability to correct the model.",
   },
   {
     title: "Append-only audit trails",

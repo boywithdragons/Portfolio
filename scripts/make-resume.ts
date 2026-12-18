@@ -149,9 +149,9 @@ const tailoredSkills: SkillCategory[] = [
 
 const selectedProjects = [
   {
-    title: "Voice of Customer",
-    meta: "2025 | n8n | Gemini | Qdrant | Airtable",
-    detail: "A customer feedback pipeline that RICE-scores issues and routes high-priority ones to PM approval via Slack - with PII redaction before any LLM call.",
+    title: "Urban Company - From Customer Discovery to Product Validation",
+    meta: "2026 | Product Discovery | Gemini | React/Vite | Node.js | Apify | Google Sheets",
+    detail: "End-to-end AI PM case study: multi-source VoC discovery (YouTube, Reddit, Play, App Store + internal docs) synthesized with Gemini into an Opportunity Solution Tree, plus a rule-based 90-day Home Care Planner MVP. Two live builds, one story.",
   },
   {
     title: "RAG based ChatBot for Mutual Funds",

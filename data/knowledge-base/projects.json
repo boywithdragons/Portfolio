@@ -1,60 +1,76 @@
 {
   "meta": {
     "name": "Projects",
-    "description": "Featured projects, what they do, and the stack behind them.",
-    "updated": "2026-12-08"
+    "description": "Featured projects, what they do, and the stack behind them. Project 01 is the Urban Company discovery-to-validation case study (2 live builds).",
+    "updated": "2026-12-18"
   },
   "projects": [
     {
-      "id": "voice-of-customer",
+      "id": "urban-company-case-study",
       "number": "01",
-      "title": "Voice of Customer",
-      "tagline": "An n8n workflow that turns raw customer feedback into RICE-scored, PII-redacted product decisions with human-in-the-loop PM approval.",
-      "description": "PMs drown in raw customer feedback with no structured way to triage, deduplicate, or prioritise, so high-signal issues get buried. I designed the RICE scoring model and built the n8n automation end to end. PII and secrets are redacted before any LLM call; semantic deduplication in Qdrant stops feedback inflation; only issues that cross a RICE threshold fire a Slack approval message, so a PM acts on context, not volume. A human-in-the-loop PM gate is kept throughout.",
-      "role": "Workflow Design � LLM Integration � PM Tooling",
-      "year": "2025",
+      "title": "Urban Company ? From Customer Discovery to Product Validation",
+      "tagline": "An end-to-end AI PM case study: multi-source VoC discovery, an AI-assisted Opportunity Solution Tree, and a rule-based 90-day Home Care Planner MVP ? two live builds in one story.",
+      "description": "Home-services customers need timely, relevant care nudges, but product decisions often start from assumptions instead of evidence. I built a single case study that connects discovery to validation: a Discovery Dashboard that collects multi-source Voice-of-Customer signals (YouTube, Reddit, Google Play, Apple App Store, and configured internal docs), uses Gemini to synthesize unstructured feedback into structured product signals, and organizes them into an Opportunity Solution Tree; then a rule-based 90-day Home Care Planner MVP that turns a home profile into an explainable plan. AI is used where ambiguity is high (synthesis) and rules where trust matters (planning). Impact is framed as proposed/illustrative ? no fabricated business metrics.",
+      "role": "AI Product Management ? Discovery, Prioritization & MVP Prototyping",
+      "year": "2026",
       "features": [
-        "Multi-channel intake via n8n Form Trigger or webhook POST endpoint",
-        "PII and secret redaction before any LLM call (masks emails, phones, cards, JWTs, API keys)",
-        "Semantic deduplication with Qdrant � similar feedback bumps Mention_Count instead of creating duplicates",
-        "ARR-weighted RICE scoring; Slack approval message fires only when score meets threshold"
+        "Multi-source VoC pipeline: Apify collectors pull YouTube, Reddit, Google Play, and App Store feedback (with fallbacks) plus bundled internal docs into structured signals",
+        "Gemini-powered synthesis extracts problems, JTBD, severity, journey stage, and verbatim quotes; canonical themes + silent-churn tagging (3?4? nuanced reviews) feed an Opportunity Solution Tree",
+        "Rule-based 90-day Home Care Planner MVP (static HTML/CSS/JS) generates an explainable plan from home profile and last service, with optional Google Apps Script ? Google Sheets capture",
+        "Unified case-study hub embeds both live apps via iframe; optional Cloudflare Worker forwards sanitized error reports to Telegram (no secrets in frontend)"
       ],
       "impact": [
         {
-          "value": "Free tier",
-          "label": "Runs on free tiers: Google AI Studio, Qdrant Cloud, Airtable, Slack"
+          "value": "2 live builds",
+          "label": "Discovery Dashboard + Home Care Planner MVP"
         },
         {
-          "value": "RICE",
-          "label": "Automated priority scoring"
+          "value": "5 sources",
+          "label": "YouTube, Reddit, Play, App Store + internal docs"
         },
         {
-          "value": "Human gate",
-          "label": "PM approval before action"
+          "value": "Gemini + rules",
+          "label": "AI for synthesis, rules for explainable planning"
         }
       ],
       "tech": [
-        "n8n",
+        "Product Discovery",
+        "Opportunity Solution Tree",
         "Gemini",
-        "Qdrant",
-        "Airtable",
-        "Slack",
-        "Python"
+        "React",
+        "Vite",
+        "Node.js",
+        "Apify",
+        "Google Sheets",
+        "Apps Script"
       ],
       "links": {
-        "live": "/projects/voice-of-customer/",
-        "source": "https://github.com/boywithdragons/Voice-of-Customers"
+        "live": "https://boywithdragons.github.io/UC-NL-AI-Product-case-study/",
+        "source": "https://github.com/boywithdragons/UC-NL-AI-Product-case-study"
       },
-      "image": "/projects/voice-of-customer.svg",
-      "imageLink": "https://github.com/boywithdragons/Voice-of-Customers",
-      "imageAlt": "Voice of Customer workflow preview showing feedback intake, RICE scoring, and Slack approval",
-      "tags": [
-        "Responsible AI",
-        "Human-in-the-Loop",
-        "RICE Prioritisation",
-        "LLM Governance"
+      "subProjects": [
+        {
+          "name": "Discovery Dashboard (VoC + Opportunity Solution Tree)",
+          "live": "https://boywithdragons.github.io/UC_NL-VoC-Opportunity-Solution-Tree/",
+          "source": "https://github.com/boywithdragons/UC_NL-VoC-Opportunity-Solution-Tree"
+        },
+        {
+          "name": "Home Care Planner (AI MVP, rule-based)",
+          "live": "https://boywithdragons.github.io/UC_NL-AI-MVP/",
+          "source": "https://github.com/boywithdragons/UC_NL-AI-MVP"
+        }
       ],
-      "pmArtifact": "RICE scoring model · Slack approval workflow"
+      "image": "/projects/urban-company-case-study.png",
+      "imageLink": "https://boywithdragons.github.io/UC-NL-AI-Product-case-study/",
+      "imageAlt": "Urban Company case study showcase preview showing the discovery-to-validation flow with embedded Discovery Dashboard and Home Care Planner MVP",
+      "tags": [
+        "AI Product Management",
+        "VoC Discovery",
+        "Opportunity Solution Tree",
+        "Rule-based MVP",
+        "Human-Centered AI"
+      ],
+      "pmArtifact": "Opportunity Solution Tree + 90-day Home Care Planner MVP + North Star/metrics plan"
     },
     {
       "id": "rag-mutual-funds-chatbot",
@@ -224,28 +240,35 @@
         "featured"
       ],
       "question": "What projects has Aditya built?",
-      "answer": "Aditya's featured projects are: (01) Voice of Customer, an n8n workflow that turns raw customer feedback into RICE-scored, PII-redacted product decisions with a human-in-the-loop PM approval gate; (02) RAG based ChatBot for Mutual Funds, a facts-only RAG assistant over 5 HDFC mutual fund schemes with citations, refusal guardrails, and a 72/72 evaluation result; (03) Enterprise Customer Support AI Copilot, a PRD-driven prototype with grounded draft replies, PII masking, human approval, and an append-only audit trail; and (04) Fake News Detection with ML, an end-to-end NLP classifier with TF-IDF and multi-model evaluation.",
+      "answer": "Aditya's featured projects are: (01) Urban Company ? From Customer Discovery to Product Validation, an end-to-end AI PM case study combining a multi-source VoC Discovery Dashboard (Opportunity Solution Tree, Gemini-assisted synthesis) and a rule-based 90-day Home Care Planner MVP (two live builds, one story); (02) RAG based ChatBot for Mutual Funds, a facts-only RAG assistant over 5 HDFC mutual fund schemes with citations, refusal guardrails, and a 72/72 evaluation result; (03) Enterprise Customer Support AI Copilot, a PRD-driven prototype with grounded draft replies, PII masking, human approval, and an append-only audit trail; and (04) Fake News Detection with ML, an end-to-end NLP classifier with TF-IDF and multi-model evaluation.",
       "source": "projects.json"
     },
     {
-      "id": "projects-voice-of-customer",
+      "id": "projects-urban-company-case-study",
       "category": "projects",
-      "title": "Voice of Customer",
+      "title": "Urban Company ? From Customer Discovery to Product Validation",
       "keywords": [
-        "voice of customer",
+        "urban company",
+        "case study",
         "voc",
-        "n8n",
-        "feedback",
-        "rice",
-        "qdrant",
-        "airtable",
-        "slack",
+        "voice of customer",
+        "discovery",
+        "opportunity solution tree",
+        "ost",
+        "home care planner",
+        "mvp",
         "gemini",
-        "pii",
-        "product decisions"
+        "apify",
+        "react",
+        "vite",
+        "google sheets",
+        "product discovery",
+        "prioritization",
+        "validation",
+        "90-day"
       ],
-      "question": "Tell me about Voice of Customer.",
-      "answer": "Voice of Customer is an n8n workflow that turns raw customer feedback into RICE-scored, PII-redacted product decisions with human-in-the-loop PM approval. It supports multi-channel intake (form or webhook), redacts PII/secrets before any LLM call, uses Qdrant for semantic deduplication, and applies RICE scoring. Slack approval messages fire only when a score meets the threshold, so a PM acts on context instead of noise. Stack: n8n, Gemini, Qdrant, Airtable, Slack, Python.",
+      "question": "Tell me about the Urban Company case study.",
+      "answer": "Urban Company ? From Customer Discovery to Product Validation is an end-to-end AI Product Management case study by Aditya Kumar (independent, not affiliated with Urban Company). It connects customer discovery to MVP validation through two live builds: (1) a Discovery Dashboard that collects multi-source VoC (YouTube, Reddit, Google Play, Apple App Store, and configured internal docs) via Node scripts/Apify, uses Gemini to synthesize unstructured feedback into structured signals (problems, JTBD, severity, verbatim quotes), and organizes them into an Opportunity Solution Tree with silent-churn tagging; and (2) a rule-based 90-day Home Care Planner MVP (static HTML/CSS/JS) that generates an explainable plan from a home profile, with optional Google Apps Script ? Google Sheets capture. The case-study hub (React+Vite) embeds both live apps. Impact is framed as proposed/illustrative (no fabricated business metrics). Live: https://boywithdragons.github.io/UC-NL-AI-Product-case-study/ (GitHub: https://github.com/boywithdragons/UC-NL-AI-Product-case-study).",
       "source": "projects.json"
     },
     {

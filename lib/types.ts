@@ -35,6 +35,11 @@ export interface Project {
     live: string;
     source: string;
   };
+  subProjects?: {
+    name: string;
+    live: string;
+    source: string;
+  }[];
   image: string;
   imageLink?: string;
   imageAlt: string;
