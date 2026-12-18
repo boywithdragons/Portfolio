@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { ArrowDown, MapPin, Sparkles } from "lucide-react";
 import { ChatBar } from "@/components/chat-bar";
 import { IridescentCanvas } from "@/components/iridescent-canvas";
@@ -38,7 +39,7 @@ export function Hero() {
           />
           <div className="relative animate-float-soft">
             <div className="relative h-[112px] w-[112px] rounded-full border border-white/60 bg-white/30 p-1.5 shadow-[0_20px_60px_-20px_rgba(76,29,149,0.55)] backdrop-blur-md sm:h-[128px] sm:w-[128px] powershell:rounded-[6px] powershell:border-line-strong powershell:bg-surface/40 powershell:p-1">
-              <img
+              <Image
                 src={asset("/avatar.svg")}
                 alt="Illustrated avatar of Aditya wearing round glasses"
                 width={128}

@@ -99,6 +99,7 @@ export function useViewMode(base: BaseMode, setBase: (b: BaseMode) => void): {
   mode: ViewMode;
   overlay: OverlayState;
   cycle: () => void;
+  select: (mode: ViewMode) => void;
 } {
   const s = useViewModeState();
   const setBaseRef = useRef(setBase);
@@ -146,5 +147,12 @@ export function useViewMode(base: BaseMode, setBase: (b: BaseMode) => void): {
     }
   }, []);
 
-  return { mode: s.hydrated ? s.mode : base, overlay: s.overlay, cycle };
+  const select = useCallback((next: ViewMode) => {
+    if (next === state.mode || state.overlay === 'exiting') return;
+    if (next === 'swarm') enterSwarm();
+    else if (state.mode === 'swarm') exitSwarm(next);
+    else { setBaseRef.current(next); write(next); set({ mode: next }); }
+  }, []);
+
+  return { mode: s.hydrated ? s.mode : base, overlay: s.overlay, cycle, select };
 }

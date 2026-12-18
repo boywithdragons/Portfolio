@@ -49,7 +49,6 @@ import {
   SiTypescript,
 } from "react-icons/si";
 import { SectionHeading } from "@/components/section-heading";
-import { skillCategories } from "@/lib/knowledge";
 import type { Skill } from "@/lib/types";
 
 type IconComponent = ComponentType<{ className?: string }>;
@@ -126,6 +125,17 @@ interface FlatSkill extends Skill {
   color: string;
 }
 
+const skillCategories = ([
+  ["ai-llm", "AI & LLM Engineering", ["Generative AI", "RAG", "Prompt Engineering", "LLM Integration", "Semantic Search", "Embeddings", "LLM Evaluation", "Hallucination Prevention"]],
+  ["product-pm", "AI Product Management", ["Product Strategy", "PRD Writing", "RICE Prioritization", "Product Roadmapping", "User Stories", "OKRs & KPIs", "Human-in-the-Loop Design", "Responsible AI"]],
+  ["automation", "Automation & AI Agents", ["n8n", "Workflow Automation", "API Integration", "Webhooks", "AI Copilot Development", "Workflow Orchestration", "PII Redaction", "AI Agent Concepts"]],
+  ["languages", "Programming & Web Development", ["Python", "R", "JavaScript", "HTML", "SQL", "YAML", "Markdown"]],
+  ["data", "Data Science & Machine Learning", ["Pandas", "NumPy", "Scikit-learn", "Natural Language Processing", "Classification Models", "Model Evaluation", "Matplotlib", "Data Preprocessing"]],
+  ["retrieval", "Vector Databases & Retrieval", ["Qdrant", "ChromaDB", "Sentence Transformers", "Retrieval Pipelines", "TF-IDF", "Knowledge Base Design", "Vector Search", "Semantic Deduplication"]],
+  ["bi", "Business Intelligence & Analytics", ["Power BI", "DAX", "Power Query", "Excel", "Google Sheets", "Google Colab", "Groq Build (Cursor)", "KPI Dashboards", "Data Visualization", "Reporting Automation"]],
+  ["tools", "Developer Tools & Platforms", ["Git", "GitHub", "VS Code", "Google Colab", "Jupyter Notebook", "Streamlit", "Google AI Studio", "Groq Build (Cursor)", "Groq", "Airtable"]],
+] as [string, string, string[]][]).map(([id, label, names]) => ({ id, label, blurb: label, skills: names.map((name) => ({ name, icon: "sparkles", level: "Working" })) }));
+
 const ALL_SKILLS: FlatSkill[] = skillCategories.flatMap((category, categoryIndex) =>
   category.skills.map((skill) => ({
     ...skill,
@@ -136,7 +146,7 @@ const ALL_SKILLS: FlatSkill[] = skillCategories.flatMap((category, categoryIndex
   })),
 );
 
-const ROWS = [ALL_SKILLS.filter((_, index) => index % 2 === 0), ALL_SKILLS.filter((_, index) => index % 2 === 1)];
+const ROWS = [0, 1, 2].map((row) => ALL_SKILLS.filter((_, index) => index % 3 === row));
 
 function SkillCard({
   skill,
@@ -316,7 +326,7 @@ export function SkillsSection() {
             onMouseLeave={() => setPaused(false)}
           >
             {ROWS.map((row, rowIndex) => (
-              <div key={rowIndex} className="marquee-track reverse" style={{ "--marquee-duration": rowIndex === 0 ? "72s" : "86s" } as CSSProperties}>
+              <div key={rowIndex} className={`marquee-track ${rowIndex % 2 ? "reverse" : ""}`} style={{ "--marquee-duration": `${72 + rowIndex * 8}s` } as CSSProperties}>
                 {[0, 1].map((copy) => (
                   <div key={copy} className="flex shrink-0 gap-2.5 pr-2.5 sm:gap-3 sm:pr-3" aria-hidden={copy === 1}>
                     {row.map((skill) => (

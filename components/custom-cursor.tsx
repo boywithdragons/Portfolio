@@ -141,6 +141,7 @@ export function CustomCursor() {
     document.addEventListener("mouseover", onOver, { passive: true });
     document.documentElement.addEventListener("mouseleave", onLeave);
     document.documentElement.addEventListener("mouseenter", onEnter);
+    const activeTimers = timers.current;
 
     return () => {
       window.removeEventListener("pointermove", onMove);
@@ -149,8 +150,8 @@ export function CustomCursor() {
       document.documentElement.removeEventListener("mouseenter", onEnter);
       if (frame.current !== null) window.cancelAnimationFrame(frame.current);
       frame.current = null;
-      for (const timer of timers.current) window.clearTimeout(timer);
-      timers.current.clear();
+      for (const timer of activeTimers) window.clearTimeout(timer);
+      activeTimers.clear();
     };
   }, [enabled, pointerX, pointerY, spawnSparkles]);
 

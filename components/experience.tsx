@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   Award,
   BadgeCheck,
@@ -13,10 +13,12 @@ import {
 } from "lucide-react";
 import { SectionHeading } from "@/components/section-heading";
 import { credentials, experienceRoles } from "@/lib/knowledge";
+import { useState } from "react";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export function ExperienceSection() {
+  const [growthOpen, setGrowthOpen] = useState<number | null>(null);
   return (
     <section id="experience" aria-labelledby="experience-title" className="relative py-20 sm:py-28">
       <div className="container-page">
@@ -184,6 +186,27 @@ export function ExperienceSection() {
               );
             })}
           </div>
+        </div>
+
+        <div className="mt-16 border-t border-line pt-12 sm:mt-20 sm:pt-14" aria-labelledby="growth-title">
+          <span className="eyebrow"><span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_10px_var(--accent)]" aria-hidden />Work Experience / Continuous Development</span>
+          <div className="mt-4 flex flex-wrap items-end justify-between gap-3">
+            <div><h3 id="growth-title" className="text-[clamp(1.5rem,3vw,2.15rem)] font-extrabold tracking-tight text-ink">Professional <span className="gradient-text">Growth</span></h3><p className="mt-1 text-sm text-muted">Self-directed learning &amp; applied skills</p></div>
+          </div>
+          <div className="relative mt-8 grid gap-3 md:grid-cols-3">
+            {[['2026', 'Product Management', 'Developing product strategy, user-centered solutions, prioritization, and AI product thinking.', ['Product Strategy', 'PRDs', 'GenAI']], ['2025', 'Business Analysis', 'Building capabilities in requirements analysis, stakeholder collaboration, and process improvement.', ['Requirements', 'Process Mapping', 'KPIs']], ['2024', 'Data Analytics', 'Building a foundation in data analysis, visualization, reporting, and evidence-based insights.', ['Python', 'SQL', 'Power BI']]].map(([year, title, description, skills], index) => (
+              <div key={year as string} className="relative rounded-2xl border border-line bg-surface/70 p-4 transition-all duration-250 hover:-translate-y-1 hover:border-accent/40 hover:shadow-[var(--shadow-lift)]">
+                <button type="button" aria-expanded={growthOpen === index} onClick={() => setGrowthOpen(growthOpen === index ? null : index)} className="relative z-10 w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                  <span className="inline-flex rounded-full border border-accent/30 bg-accent/10 px-2.5 py-1 font-mono text-[10px] font-bold text-accent">{year as string}</span>
+                  <h4 className="mt-4 text-base font-bold text-ink">{title as string}</h4>
+                  <p className="mt-2 text-[12px] leading-relaxed text-muted">{description as string}</p>
+                  <span className="mt-3 block font-mono text-[9px] tracking-[0.12em] text-accent uppercase">{growthOpen === index ? 'Hide skills' : 'View skills'}</span>
+                </button>
+                <AnimatePresence initial={false}>{growthOpen === index && <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden"><div className="mt-3 flex flex-wrap gap-1.5 border-t border-line pt-3">{(skills as string[]).map((skill) => <span key={skill} className="rounded-full border border-line bg-surface-strong px-2 py-1 font-mono text-[9px] text-ink-soft">{skill}</span>)}</div></motion.div>}</AnimatePresence>
+              </div>
+            ))}
+          </div>
+          <p className="mt-6 text-center text-sm font-semibold text-ink-soft">From Data Insights to Business Solutions to Product Strategy</p>
         </div>
 
         {/* Education and certifications */}
